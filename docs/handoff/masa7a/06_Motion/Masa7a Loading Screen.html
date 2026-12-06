@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masa7a Loading Screen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&family=Lexend:wght@700&display=swap" rel="stylesheet">
+<style>
+  /* 16:9 loading screen. The masa7a mark is the loader: a bright stroke chases around the room,
+     and the signal dot pulses each time the stroke reaches the opening. Seamless 2.5 s loop. */
+  html, body { margin: 0; height: 100%; background: #0B1240; overflow: hidden }
+  #stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; background: #0B1240; overflow: hidden }
+  .orb { position: absolute; border-radius: 50%; filter: blur(120px) }
+  #mark { position: absolute; left: 50%; top: 46%; width: 260px; height: 260px; transform: translate(-50%, -50%); overflow: visible }
+  #label { position: absolute; left: 0; right: 0; top: calc(46% + 190px); text-align: center; font: 500 26px/1 "Inter", sans-serif; color: rgb(245 247 252 / .72); letter-spacing: .01em }
+  #label .dots { display: inline-block; width: 1.2em; text-align: left }
+  #word { position: absolute; left: 50%; bottom: 64px; transform: translateX(-50%); font: 700 30px/1 "Lexend", sans-serif; letter-spacing: -.035em; color: rgb(245 247 252 / .5) }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="orb" id="o1" style="width:900px;height:900px;left:-260px;top:-380px;background:#953EFD"></div>
+  <div class="orb" id="o2" style="width:760px;height:760px;right:-240px;bottom:-360px;background:#1A8DF9"></div>
+  <svg id="mark" viewBox="0 0 100 100" fill="none" aria-label="Loading">
+    <path id="track" d="M60 22H32a10 10 0 0 0-10 10v36a10 10 0 0 0 10 10h36a10 10 0 0 0 10-10V40" stroke="#FFFFFF" stroke-opacity=".14" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="seg" data-o=".42" d="M60 22H32a10 10 0 0 0-10 10v36a10 10 0 0 0 10 10h36a10 10 0 0 0 10-10V40" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="seg" data-o=".42" d="M60 22H32a10 10 0 0 0-10 10v36a10 10 0 0 0 10 10h36a10 10 0 0 0 10-10V40" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="seg" data-o="1" d="M60 22H32a10 10 0 0 0-10 10v36a10 10 0 0 0 10 10h36a10 10 0 0 0 10-10V40" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="seg" data-o="1" d="M60 22H32a10 10 0 0 0-10 10v36a10 10 0 0 0 10 10h36a10 10 0 0 0 10-10V40" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle id="ring" cx="78" cy="22" r="8.25" fill="none" stroke="#C4FB8D" stroke-width="2"/>
+    <circle id="dot" cx="78" cy="22" r="8.25" fill="#C4FB8D"/>
+  </svg>
+  <div id="label">Loading your space<span class="dots" id="dots"></span></div>
+  <div id="word">masa7a</div>
+</div>
+<script>
+  /* One revolution every L seconds at constant speed, so the motion never stops.
+     The stroke travels a closed loop: the room (visible) plus the opening around the dot (hidden).
+     While the stroke passes through the opening, the dot catches it: pulse + ripple. */
+  const L = 2.0;
+  const segs = [...document.querySelectorAll(".seg")], ring = document.getElementById("ring"), dot = document.getElementById("dot");
+  const dots = document.getElementById("dots"), o1 = document.getElementById("o1"), o2 = document.getElementById("o2");
+  const ROOM = segs[0].getTotalLength();
+  const GAP = 8 + Math.PI * 10 / 2 + 8;          // up the side, round the corner, along the top
+  const FULL = ROOM + GAP;
+  const HEAD = 0.36 * FULL, TAIL = 0.2 * FULL;     // bright comet and its softer tail
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const mod = (x, m) => ((x % m) + m) % m;
+  const easeOut = x => 1 - Math.pow(1 - x, 3);
+
+  // show [a, b) of the closed loop on two copies of the room path (an interval can wrap past the start)
+  function show(p1, p2, a, b) {
+    const pieces = [];
+    const A = mod(a, FULL), len = b - a;
+    if (A + len <= FULL) pieces.push([A, A + len]); else { pieces.push([A, FULL]); pieces.push([0, A + len - FULL]); }
+    [p1, p2].forEach((p, i) => {
+      const pc = pieces[i];
+      const u = pc ? Math.max(0, pc[0]) : 0, v = pc ? Math.min(ROOM, pc[1]) : 0;
+      if (!pc || v - u < 0.3) { p.style.opacity = 0; return; }
+      p.style.opacity = p.dataset.o;
+      p.style.strokeDasharray = `${v - u} ${FULL * 3}`;
+      p.style.strokeDashoffset = `${-u}`;
+    });
+  }
+
+  function render(t) {
+    const h = (t / L) * FULL;                       // head position along the loop
+    show(segs[0], segs[1], h - HEAD - TAIL, h - HEAD);
+    show(segs[2], segs[3], h - HEAD, h);
+    // the dot catches the stroke as its head crosses the middle of the opening
+    const mid = ROOM + GAP / 2;
+    const d = mod(h - mid + FULL / 2, FULL) - FULL / 2;
+    const bump = Math.exp(-Math.pow(d / (0.07 * FULL), 2));
+    dot.setAttribute("r", (8.25 * (1 + 0.3 * bump)).toFixed(3));
+    const q = clamp(mod(h - mid, FULL) / (0.6 * FULL));
+    ring.setAttribute("r", (8.25 + 22 * easeOut(q)).toFixed(3));
+    ring.setAttribute("stroke-opacity", (0.7 * (1 - q) * (q > 0 ? 1 : 0)).toFixed(3));
+    // "Loading your space..." dots, 1 s cycle (two per revolution)
+    dots.textContent = ".".repeat(Math.floor(mod(t, 1) * 4));
+    // background glows breathe on a 10 s cycle (4 loops)
+    const b = Math.sin((t % 10) / 10 * Math.PI * 2);
+    o1.style.opacity = (0.30 + 0.08 * b).toFixed(3);
+    o2.style.opacity = (0.22 - 0.07 * b).toFixed(3);
+    o1.style.transform = `translate(${(20 * b).toFixed(1)}px, ${(10 * b).toFixed(1)}px)`;
+    o2.style.transform = `translate(${(-16 * b).toFixed(1)}px, ${(-12 * b).toFixed(1)}px)`;
+  }
+
+  // fit the 1920×1080 stage to the window
+  const stage = document.getElementById("stage");
+  function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `scale(${s}) translate(-50%, -50%)`; }
+  addEventListener("resize", fit); fit();
+
+  // live playback, unless a recorder drives it with window.seek(t)
+  window.seek = (t) => { window.__manual = true; render(t); };
+  const t0 = performance.now();
+  (function loop(now) { if (!window.__manual) render((now - t0) / 1000); requestAnimationFrame(loop); })(t0);
+</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+/* Discover track styles: Explore, Describe and Matches on the iPhone shell (DECISION-BRIEF §3 b, §6).
+   Owned by the discover track. Brand tokens only; animate transform and opacity only.
+   Imported by pages/explore/Explore.tsx, pages/renter/DescribeEvent.tsx and pages/renter/Matches.tsx. */
+
+/* Horizontal scroll-snap rows (photo carousels, the match deck, chip rows). */
+.d-snap-x {
+  display: flex;
+  overflow-x: auto;
+  /* Sideways only (4 Dec): an up/down swipe on a photo scrolls the page, never the photo. */
+  overflow-y: hidden;
+  touch-action: pan-x pan-y;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.d-snap-x::-webkit-scrollbar { display: none; }
+.d-snap-x > * { scroll-snap-align: start; scroll-snap-stop: always; }
+.d-snap-center > * { scroll-snap-align: center; }
+.d-row-x {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.d-row-x::-webkit-scrollbar { display: none; }
+
+/* Glass chip over photos (360°, Example). Photos are dark enough for white text. */
+.d-photo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font: 600 13px/16px var(--sr-font-body);
+  color: var(--sr-ink);
+  background: rgb(255 255 255 / 0.78);
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  backdrop-filter: blur(14px) saturate(170%);
+  box-shadow: 0 2px 10px -4px rgb(11 18 64 / 0.35);
+}
+
+/* Carousel pill dots (Airbnb), at most 5 visible. */
+.d-dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.6);
+  transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+.d-dot[data-on="true"] { background: #FFFFFF; transform: scale(1.25); }
+.d-dot[data-edge="true"] { transform: scale(0.65); opacity: 0.7; }
+
+/* Waveform bars for the sample voice request: scripted, not from a microphone. */
+.d-wave-bar {
+  display: block;
+  width: 3px;
+  height: 100%;
+  border-radius: 999px;
+  background-image: linear-gradient(180deg, var(--sr-mint), var(--sr-cyan));
+  transform: scaleY(var(--h, 0.3));
+  transform-origin: center;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.d-wave-live .d-wave-bar { animation: d-wave 0.72s var(--ease-in-out) infinite alternate; }
+.d-wave-done .d-wave-bar { transform: scaleY(0.12); }
+@keyframes d-wave {
+  from { transform: scaleY(0.14); }
+  to { transform: scaleY(var(--h, 0.6)); }
+}
+
+/* Live chip enter: scale 0.92 → 1 and fade, 180 ms (D §5.3). */
+@keyframes d-chip-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+.d-chip-in { animation: d-chip-in var(--dur-fast) var(--ease-out) both; }
+
+/* Thinking step tick. */
+@keyframes d-spin { to { transform: rotate(360deg); } }
+.d-spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 2px solid color-mix(in srgb, var(--c-accent) 25%, transparent);
+  border-top-color: var(--c-accent);
+  animation: d-spin 0.8s linear infinite;
+}
+
+/* Match ring segments fade in one by one (about 700 ms in all), once per card. */
+.d-ring-seg {
+  transition: opacity 260ms var(--ease-out);
+}
+
+/* Explore map (P2): offline SVG of the Eastern Province coast. */
+.d-map-water { fill: color-mix(in srgb, var(--sr-cyan) 22%, var(--c-cloud)); }
+.d-map-land { fill: var(--c-white); stroke: var(--c-line); stroke-width: 1.5; }
+.d-map-road { fill: none; stroke: var(--c-line); stroke-width: 2; stroke-linecap: round; }
+.d-map-label { font: 600 11px/1 var(--sr-font-body); letter-spacing: 0.08em; text-transform: uppercase; fill: var(--c-slate); }
+[data-theme="dark"] .d-map-water { fill: color-mix(in srgb, var(--sr-cyan) 14%, var(--sr-dark-bg)); }
+[data-theme="dark"] .d-map-land { fill: var(--sr-dark-bg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .d-chip-in, .d-wave-live .d-wave-bar { animation: none; }
+  .d-ring-seg { transition: none; }
+}
+html[data-reduce-motion] .d-ring-seg,
+html[data-reduce-motion] .d-wave-bar,
+html[data-reduce-motion] .d-dot { transition: none; }
+
+/* Explore map (map view benchmark, 5 Dec): offline drawing backdrop, "you are here" dot, pins. */
+.d-map-water-bg { background: color-mix(in srgb, var(--sr-cyan) 22%, var(--c-cloud)); }
+[data-theme="dark"] .d-map-water-bg { background: color-mix(in srgb, var(--sr-cyan) 14%, var(--sr-dark-bg)); }
+.d-map-me {
+  width: 18px; height: 18px; border-radius: 9999px;
+  background: #1A73E8; border: 3px solid #fff;
+  box-shadow: 0 0 0 6px rgb(26 115 232 / 0.22), 0 1px 4px rgb(0 0 0 / 0.3);
+}
+.d-pin { transition: transform 160ms var(--ease-out, ease-out), background-color 160ms ease-out; }
+@media (prefers-reduced-motion: reduce) { .d-pin { transition: none; } }
+/* Map attribution and controls ride just above the sheet's top edge (or the cards); ExploreMapView sets
+   --map-ctrl-bottom every frame, so no transition. Under the sheet (z-index) when it is above half. */
+.d-map .maplibregl-ctrl-bottom-left,
+.d-map .maplibregl-ctrl-bottom-right { bottom: var(--map-ctrl-bottom, 0px); }
+.d-map .maplibregl-ctrl-attrib { font: 500 11px/1.4 var(--sr-font-body); }
+/* Above the price pins (their inline z-indexes go up to 3 × the number of spaces), still inside the
+   map's isolated layer, so always under the sheet and the cards. */
+.d-map .maplibregl-ctrl-bottom-left,
+.d-map .maplibregl-ctrl-bottom-right { z-index: 100; }
+/* The credit takes the card colours, so it is not a white bar on the dark map. */
+.d-map .maplibregl-ctrl.maplibregl-ctrl-attrib,
+.d-map .maplibregl-ctrl-attrib.maplibregl-compact { background-color: color-mix(in srgb, var(--c-white) 90%, transparent); color: var(--c-ink); }
+.d-map .maplibregl-ctrl-attrib a { color: inherit; }
+/* A white "i" on the dark map (a filter would also turn the focus ring orange), and the brand focus ring. */
+[data-theme="dark"] .d-map .maplibregl-ctrl-attrib-button {
+  background-color: transparent;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='%23fff' fill-rule='evenodd' viewBox='0 0 20 20'%3E %3Cpath d='M4 10a6 6 0 1 0 12 0 6 6 0 1 0-12 0m5-3a1 1 0 1 0 2 0 1 1 0 1 0-2 0m0 3a1 1 0 1 1 2 0v3a1 1 0 1 1-2 0'/%3E %3C/svg%3E");
+}
+.d-map .maplibregl-ctrl .maplibregl-ctrl-attrib-button:focus,
+.d-map .maplibregl-ctrl .maplibregl-ctrl-attrib-button:focus-visible { box-shadow: 0 0 0 3px var(--c-focus); }
+.d-map .maplibregl-canvas:focus-visible { outline: 3px solid var(--c-focus); outline-offset: -3px; }
+.d-map-shimmer { background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%) 0 0 / 300% 100%; animation: d-shimmer 1.4s linear infinite; }
+@keyframes d-shimmer { to { background-position: -150% 0; } }
+@media (prefers-reduced-motion: reduce) { .d-map-shimmer { animation: none; } }
+.d-map [data-pin] > * { transition: opacity 180ms ease-out; }
+.d-map [data-pin].d-pin-off { pointer-events: none; }
+.d-map [data-pin].d-pin-off > * { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .d-map [data-pin] > * { transition: none; } }

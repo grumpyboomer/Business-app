@@ -1,0 +1,580 @@
+<meta charset="utf-8">
+<title>Masa7a Brand Identity</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: sticky section nav, then numbered chapters of the identity (foundation → logo → colour → type → layout → graphics → components → voice → applications → tokens).
+   v3.0 Violet & Mint. The brand kit is presented dark-first; product UI supports light and dark from the same tokens.
+   The page defaults to dark; the nav button (or data-theme="light" on <html>) switches it. .dark / .light force a theme on any panel ("artboard"). */
+:root {
+  /* Electric Violet: the brand gradient. Hero or one accent per page, never body text. */
+  --g-aurora: linear-gradient(135deg, #953EFD, #3E1DFE);
+  --g-aurora-deep: linear-gradient(135deg, #953EFD, #3E1DFE);
+  /* Mint to Lime: small fills, bars and stripes. Text on it is always Deep Ink. */
+  --g-fresh: linear-gradient(110deg, #03F2AA, #C4FB8D);
+  --g-glow: radial-gradient(circle at 85% 10%, rgba(149,62,253,.22), transparent 45%), radial-gradient(circle at 10% 100%, rgba(3,242,170,.10), transparent 50%), #0B1240;
+  --mint: #03F2AA; --violet: #953EFD; --violet-deep: #3E1DFE; --lime: #C4FB8D; --deep-mint: #0A8F6E; --label: #0A8F6E;
+  --head: "Lexend", "Segoe UI", sans-serif; --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 24px;
+  --shadow-1: 0 1px 2px rgb(11 18 64 / .06), 0 4px 12px -4px rgb(11 18 64 / .10);
+  --shadow-2: 0 2px 4px rgb(11 18 64 / .06), 0 18px 40px -14px rgb(11 18 64 / .22);
+  --glow-mint: 0 0 0 1px rgb(3 242 170 / .35), 0 8px 32px -8px rgb(3 242 170 / .45);
+}
+/* dark theme: the default */
+:root, .dark {
+  --bg: #0B1240; --page: var(--g-glow); --surface: #161F5C; --ink: #F5F7FC; --slate: #A9B2D6; --line: #2A3484;
+  --accent: #03F2AA; --soft: #C4FB8D; --tint-mint: rgb(3 242 170 / .14); --tint-cyan: rgb(149 62 253 / .18);
+  --btn-bg: #03F2AA; --btn-fg: #0B1240;
+  --g-text: var(--g-fresh); --focus: #03F2AA; --focus-soft: rgb(3 242 170 / .25); --grid: rgb(245 247 252 / .08);
+  --pass: #6FE6AE; --fail: #FF8FAE; color-scheme: dark;
+}
+/* light theme */
+:root[data-theme="light"], .light {
+  --bg: #F5F7FC; --page: #F5F7FC; --surface: #FFFFFF; --ink: #0B1240; --slate: #5A6488; --line: #E3E7F2;
+  --accent: #0A8F6E; --soft: #E3FBF3; --tint-mint: #E3FBF3; --tint-cyan: #EFE8FF;
+  --btn-bg: #0B1240; --btn-fg: #03F2AA;
+  --g-text: var(--g-aurora-deep); --focus: #0A8F6E; --focus-soft: rgb(10 143 110 / .18); --grid: rgb(11 18 64 / .07);
+  --pass: #0E8A57; --fail: #C21D4A; color-scheme: light;
+}
+.dark, .light { color: var(--ink) }
+
+html { background: var(--page); background-color: var(--bg); background-attachment: fixed; min-height: 100% }
+body { color: var(--ink); font: 400 17px/1.53 var(--body); margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 72px }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg) }
+main { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px }
+h1, h2, h3, h4 { margin: 0; font-family: var(--head); text-wrap: balance; letter-spacing: -.015em }
+h1 { font-size: clamp(40px, 8vw, 88px); line-height: 1; font-weight: 700; letter-spacing: -.03em }
+h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; font-weight: 700 }
+h3 { font-size: 22px; line-height: 1.25; font-weight: 600 }
+h4 { font-size: 18px; line-height: 1.3; font-weight: 600 }
+p { margin: 0; max-width: 66ch }
+.muted { color: var(--slate) }
+.small { font-size: 15px; line-height: 21px }
+code, pre { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 13px }
+.gtext { background: var(--g-text); -webkit-background-clip: text; background-clip: text; color: transparent }
+.label { font: 600 13px/1.2 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--slate) }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px }
+
+/* nav */
+nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding-block: 10px; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: 16px }
+nav .in { max-width: 1180px; margin: 0 auto; display: flex; gap: 14px; align-items: center }
+nav .brand { font: 700 15px/1 var(--head); white-space: nowrap; display: flex; align-items: center; gap: 8px }
+nav ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1 }
+nav a { display: block; white-space: nowrap; font: 500 14px/1 var(--body); color: var(--slate); text-decoration: none; padding: 9px 11px; border-radius: 99px }
+nav a:hover { background: var(--surface); color: var(--ink) }
+.theme-btn { flex: none; font: 600 13px/1 var(--body); color: var(--ink); background: transparent; border: 0; box-shadow: inset 0 0 0 1px var(--line); border-radius: 99px; padding: 9px 13px; cursor: pointer; white-space: nowrap }
+.theme-btn:hover { background: var(--surface) }
+
+/* chapter */
+.chapter { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-xl); padding: clamp(20px, 4vw, 40px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; scroll-margin-top: 72px; min-width: 0 }
+.ch-head { display: grid; gap: 10px }
+.ch-num { font: 600 13px/1 var(--head); color: transparent; background: var(--g-text); -webkit-background-clip: text; background-clip: text; letter-spacing: .04em; justify-self: start }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(var(--min, 240px), 1fr)) }
+.grid > * { min-width: 0 }
+.box { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 10px; align-content: start; background: var(--surface) }
+.box.fill { background: var(--bg); border-color: transparent }
+
+/* artboards: panels that force one theme, so both themes stay documented */
+.artboard { border-radius: var(--r-lg); padding: clamp(16px, 3vw, 24px); display: grid; gap: 16px; background: var(--page); border: 1px solid var(--line); min-width: 0 }
+.board-tag { justify-self: start; font: 600 12px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; padding: 6px 10px; border-radius: 99px; background: var(--surface); color: var(--slate); box-shadow: inset 0 0 0 1px var(--line) }
+
+/* cover */
+.cover { position: relative; overflow: hidden; border-radius: 28px; min-height: 460px; padding: clamp(24px, 5vw, 56px); display: grid; align-content: space-between; gap: 40px; background: var(--g-glow); border: 1px solid var(--line); margin-top: 24px }
+.orb { position: absolute; border-radius: 50%; filter: blur(70px); pointer-events: none }
+.cover > :not(.orb):not(.gridbg) { position: relative }
+.gridbg { position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(circle at 70% 30%, #000 10%, transparent 65%); opacity: .6 }
+.cover-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 15px; color: var(--slate) }
+
+/* logo: Masa7a, The Opening */
+.ph { display: inline-flex; align-items: center; gap: .5em; font: 700 1em/1 var(--head); letter-spacing: -.035em; white-space: nowrap }
+.ph-mark { display: inline-block; width: 1.08em; height: 1.08em; border-radius: .26em; flex: none; border: 0 !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 158 158'%3E%3Cg transform='translate(39 39)'%3E%3Cpath d='M50 12 H22 A10 10 0 0 0 12 22 V58 A10 10 0 0 0 22 68 H58 A10 10 0 0 0 68 58 V30' fill='none' stroke='%2303F2AA' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='68' cy='12' r='8.25' fill='%23C4FB8D'/%3E%3C/g%3E%3C/svg%3E") center / 100% no-repeat, #0B1240 !important }
+.ph-mark.m-mint { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 158 158'%3E%3Cg transform='translate(39 39)'%3E%3Cpath d='M50 12 H22 A10 10 0 0 0 12 22 V58 A10 10 0 0 0 22 68 H58 A10 10 0 0 0 68 58 V30' fill='none' stroke='%230B1240' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='68' cy='12' r='8.25' fill='%230B1240'/%3E%3C/g%3E%3C/svg%3E") center / 100% no-repeat, #03F2AA !important }
+.ph-mark.m-dark { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 158 158'%3E%3Cg transform='translate(39 39)'%3E%3Cpath d='M50 12 H22 A10 10 0 0 0 12 22 V58 A10 10 0 0 0 22 68 H58 A10 10 0 0 0 68 58 V30' fill='none' stroke='%23F5F7FC' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='68' cy='12' r='8.25' fill='%23C4FB8D'/%3E%3C/g%3E%3C/svg%3E") center / 100% no-repeat, #0B1240 !important }
+.ph .gly { width: 1em; height: 1em; flex: none }
+.ph.flat { gap: .2em }
+.logo-slot { border: 2px dashed var(--line); border-radius: var(--r-lg); min-height: 190px; display: grid; place-items: center; padding: 24px; position: relative; overflow: hidden }
+.logo-slot .tagph { position: absolute; left: 12px; top: 12px; font: 600 12px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; padding: 5px 8px; border-radius: 99px; background: rgb(255 255 255 / .9); color: #0B1240 }
+.icon-row { display: flex; flex-wrap: wrap; gap: 28px; align-items: end }
+.icon-row figure { margin: 0; display: grid; gap: 8px; justify-items: center; font-size: 14px; color: var(--slate) }
+
+/* colour */
+.gbar { height: 120px; border-radius: var(--r-lg); position: relative; overflow: hidden }
+.gbar span.l, .gbar span.r { position: absolute; bottom: 10px; font: 600 12px/1 ui-monospace, Consolas, monospace; padding: 5px 7px; border-radius: 6px; background: rgb(255 255 255 / .85); color: #0B1240 }
+.gbar .l { left: 10px } .gbar .r { right: 10px }
+.sw { display: grid; gap: 3px; font-size: 15px }
+.sw i { height: 72px; border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--line) }
+.sw code { color: var(--slate) }
+.ratio { display: flex; height: 56px; border-radius: var(--r-md); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line) }
+.ratio div { display: grid; place-items: center; font: 600 13px/1 var(--body); text-align: center }
+table { border-collapse: collapse; width: 100%; font-size: 15px }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: middle }
+th { font: 600 13px/1.2 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--slate) }
+td.grp { font: 600 13px/1.2 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); padding-top: 18px }
+.scroll { overflow-x: auto }
+.chip-sample { display: inline-block; padding: 6px 12px; border-radius: 8px; font-weight: 600 }
+.pass { color: var(--pass); font-weight: 600 } .fail { color: var(--fail); font-weight: 600 }
+
+/* type */
+.scale-row { display: grid; grid-template-columns: 170px 1fr; gap: 6px 24px; padding-block: 16px; border-top: 1px solid var(--line); align-items: baseline }
+.scale-row:first-child { border-top: 0 }
+.scale-row .spec { font-size: 14px; color: var(--slate) }
+@media (max-width: 600px) { .scale-row { grid-template-columns: 1fr } }
+.aa { font-size: 96px; line-height: 1; letter-spacing: -.03em }
+
+/* layout */
+.space-row { display: flex; align-items: center; gap: 14px; font-size: 15px }
+.space-row i { display: block; height: 16px; border-radius: 4px; background: var(--g-fresh); flex: none }
+.radius-demo { display: flex; flex-wrap: wrap; gap: 14px }
+.radius-demo div { width: 84px; height: 84px; background: var(--tint-mint); border: 1.5px solid var(--accent); display: grid; place-items: end start; padding: 8px; font-size: 13px; font-weight: 600; box-sizing: border-box }
+.shadow-demo { display: flex; flex-wrap: wrap; gap: 12px; padding: 14px; border-radius: var(--r-md); background: var(--page); border: 1px solid var(--line) }
+.shadow-demo div { width: 112px; height: 80px; border-radius: var(--r-lg); background: var(--surface); display: grid; place-items: center; font-size: 14px; font-weight: 600; text-align: center }
+
+/* graphics */
+.gfx { aspect-ratio: 4 / 3; border-radius: var(--r-lg); position: relative; overflow: hidden; background: var(--page); border: 1px solid var(--line); container-type: inline-size }
+.gfx .o { position: absolute; border-radius: 50%; filter: blur(9cqw) }
+.icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px }
+.icons div { display: grid; justify-items: center; gap: 8px; padding: 14px 6px; border-radius: var(--r-md); background: var(--bg); font-size: 13px; color: var(--slate) }
+.icons svg { width: 28px; height: 28px; color: var(--ink) }
+.icons .on svg { color: var(--accent) }
+
+/* components */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; cursor: pointer; border-radius: 999px; font: 600 16px/1 var(--body); padding: 14px 22px; text-decoration: none; white-space: nowrap }
+.btn-sm { font-size: 14px; padding: 10px 16px } .btn-lg { font-size: 18px; padding: 17px 28px }
+.btn-primary { background: var(--btn-bg); color: var(--btn-fg); box-shadow: 0 10px 24px -12px rgb(11 18 64 / .5) }
+.btn-primary:hover { filter: brightness(1.06) }
+.btn-secondary { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line) }
+.btn-ghost { background: var(--tint-cyan); color: var(--ink) }
+.btn[disabled] { background: var(--line); color: var(--slate); box-shadow: none; cursor: not-allowed }
+.chip { display: inline-flex; align-items: center; gap: 6px; font: 600 13px/1 var(--body); letter-spacing: .06em; text-transform: uppercase; padding: 8px 12px; border-radius: 99px; background: var(--tint-mint); color: var(--ink) }
+.chip.cyan { background: var(--tint-cyan) }
+.chip.line { background: transparent; box-shadow: inset 0 0 0 1px var(--line) }
+.ai { display: inline-flex; align-items: center; font: 700 12px/1 var(--body); letter-spacing: .04em; padding: 4px 7px; border-radius: 6px; background: #C4FB8D; color: #0B1240 }
+.field { display: grid; gap: 6px; font-size: 15px; font-weight: 600 }
+.field input, .field select { font: 500 16px var(--body); color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: var(--r-md); padding: 12px 14px; min-width: 0 }
+.field input:focus, .field select:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 4px var(--focus-soft) }
+.field .hint { font-weight: 400; color: var(--slate); font-size: 14px }
+.venue { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); box-shadow: var(--shadow-1) }
+.venue .img { height: 150px; background: var(--g-fresh); position: relative }
+.venue .img .chip { position: absolute; left: 12px; top: 12px; background: rgb(255 255 255 / .9); color: #0B1240 }
+.venue .body { padding: 16px; display: grid; gap: 8px }
+.price { font: 700 22px var(--head); color: var(--accent) }
+.canvas-card { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface) }
+.canvas-card .stripe { height: 6px; background: var(--g-fresh) }
+.canvas-card .in { padding: 16px 18px; display: grid; gap: 10px }
+.badge { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 700 14px/1 var(--head); background: #03F2AA; color: #0B1240; flex: none }
+ul.list { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 16px }
+.navbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); flex-wrap: wrap }
+.navbar .links { display: flex; gap: 16px; font-size: 15px; font-weight: 500; color: var(--slate) }
+.toast { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: var(--r-md); background: #0B1240; color: #F5F7FC; font-size: 15px; box-shadow: var(--shadow-2), inset 0 0 0 1px #2A3484 }
+.toast i { width: 20px; height: 20px; border-radius: 50%; background: var(--g-fresh); flex: none }
+
+/* voice */
+.say { display: grid; gap: 8px }
+.say div { padding: 12px 14px; border-radius: var(--r-md); font-size: 16px }
+.say .yes { background: var(--tint-mint); border-left: 3px solid var(--accent) }
+.say .no { background: color-mix(in srgb, #FE336C 10%, transparent); border-left: 3px solid #FE336C; color: var(--slate); text-decoration: line-through; text-decoration-color: rgb(254 51 108 / .5) }
+.trait { display: grid; gap: 6px }
+.trait b { font: 600 20px/1.2 var(--head) }
+
+/* applications */
+.mocks { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; align-items: start }
+.mock { margin: 0; display: grid; gap: 8px; min-width: 0 }
+.mock figcaption { font-size: 14px; color: var(--slate) }
+.frame { position: relative; overflow: hidden; border-radius: 14px; container-type: inline-size; background: var(--page); color: var(--ink); font-family: var(--body); box-shadow: var(--shadow-2), inset 0 0 0 1px var(--line) }
+.sq { aspect-ratio: 1 } .story { aspect-ratio: 9 / 16 } .wide { aspect-ratio: 16 / 9 } .phone { aspect-ratio: 9 / 17 } .biz { aspect-ratio: 1.75 }
+.span2 { grid-column: span 2 } @media (max-width: 600px) { .span2 { grid-column: auto } }
+.f-orb { position: absolute; border-radius: 50%; filter: blur(12cqw) }
+.f-grid { position: absolute; inset: 0; background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 8cqw 8cqw; mask-image: radial-gradient(circle at 50% 40%, #000 30%, transparent 75%) }
+.layer { position: absolute; inset: 0; padding: 7cqw; display: flex; flex-direction: column; gap: 3cqw }
+.disp { font-family: var(--head); font-weight: 700; line-height: 1.02; letter-spacing: -.025em }
+.ftag { align-self: flex-start; justify-self: start; font: 600 3cqw/1 var(--body); letter-spacing: .1em; text-transform: uppercase; padding: 1.6cqw 2.6cqw; border-radius: 99px; background: color-mix(in srgb, var(--surface) 82%, transparent); border: 1px solid var(--line); color: var(--ink) }
+.fbtn { display: inline-flex; border-radius: 99px; background: var(--btn-bg); color: var(--btn-fg); font: 600 4cqw/1 var(--body); padding: 3.4cqw 5.5cqw; align-self: flex-start }
+.fai { display: inline-block; font: 700 2.6cqw/1 var(--body); padding: 1cqw 1.6cqw; border-radius: 1.4cqw; background: #C4FB8D; color: #0B1240 }
+.glass { background: color-mix(in srgb, var(--surface) 85%, transparent); border: 1px solid var(--line); border-radius: 4cqw }
+
+/* tokens */
+.tok { position: relative }
+.tok pre { margin: 0; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px; overflow-x: auto; line-height: 1.6; max-height: 460px }
+.copy { position: absolute; right: 10px; top: 10px }
+footer { text-align: center; font-size: 14px; color: var(--slate) }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.5.8 2.6 2.6 3 5.2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12Z"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l2 2M18 5l2 2"/></symbol>
+</svg>
+
+<nav aria-label="Sections"><div class="in">
+  <span class="brand"><span class="ph" style="font-size:16px"><span class="ph-mark"></span>Masa7a</span></span>
+  <ol>
+    <li><a href="#foundation">Foundation</a></li><li><a href="#logo">Logo</a></li><li><a href="#colour">Colour</a></li><li><a href="#type">Type</a></li>
+    <li><a href="#layout">Layout</a></li><li><a href="#graphics">Graphics</a></li><li><a href="#components">Components</a></li>
+    <li><a href="#voice">Voice</a></li><li><a href="#applications">Applications</a></li><li><a href="#tokens">Tokens</a></li>
+  </ol>
+  <button class="theme-btn" id="theme" type="button" aria-pressed="false" title="Switch the page between the dark and light theme">Light view</button>
+</div></nav>
+
+<main>
+  <header class="cover dark">
+    <div class="gridbg"></div>
+    <div class="orb" style="width:480px;height:480px;right:-160px;top:-220px;background:var(--g-aurora);opacity:.35"></div>
+    <div class="orb" style="width:320px;height:320px;left:-120px;bottom:-200px;background:#03F2AA;opacity:.14"></div>
+    <div class="cover-meta"><span>Brand identity · v3.0 Violet &amp; Mint · December 2026</span><span>BUS 200 · Team T4 · Section 11</span></div>
+    <div style="display:grid;gap:20px">
+      <span class="ph" style="font-size:26px;color:#FFFFFF"><span class="ph-mark"></span>Masa7a</span>
+      <h1>Idle space,<br><span class="gtext">revived.</span></h1>
+      <p class="muted" style="font-size:19px;line-height:29px">A marketplace that turns overlooked properties in the Eastern Province into venues you can book by the hour or the day.</p>
+    </div>
+    <div class="cover-meta"><span>Headlines: Lexend 700 · Body: Inter 400/600</span><span>Presented dark-first · English (LTR) first · Arabic and RTL to follow</span></div>
+  </header>
+
+  <!-- 01 -->
+  <section class="chapter" id="foundation">
+    <div class="ch-head"><span class="ch-num">01</span><h2>Brand foundation</h2></div>
+    <div class="grid" style="--min:260px">
+      <div class="box fill"><span class="label">What we do</span><h3>We turn idle properties into bookable venues.</h3><p class="muted small">Warehouses, shops, rooftops, farms and heritage houses, vetted and made event-ready.</p></div>
+      <div class="box fill"><span class="label">Why it matters</span><h3>Empty space costs owners and limits creators.</h3><p class="muted small">Owners pay for space that earns nothing. Brands and planners keep booking the same halls.</p></div>
+      <div class="box fill"><span class="label">How we're different</span><h3>Distinctive spaces, booked in minutes.</h3><p class="muted small">Clear hourly prices, permit guidance, one point of contact, and AI that matches the right space to the event.</p></div>
+    </div>
+    <div class="grid" style="--min:300px">
+      <div class="box"><span class="label">Who we serve</span>
+        <h4>Renters</h4><p class="small muted">Brands and agencies, event planners, creators and photographers, companies booking offsites, private hosts.</p>
+        <h4>Space owners</h4><p class="small muted">Holders of licensed vacant shops, warehouses and rooftops (farms and heritage houses later); property managers and brokers.</p></div>
+      <div class="box"><span class="label">Positioning statement</span>
+        <p style="font:500 19px/1.5 var(--head)">For brands, creators and planners in the Eastern Province who want a venue people remember, Masa7a is the marketplace of vetted, unusual spaces you can book by the hour, with permit guidance and set-up handled.</p></div>
+    </div>
+    <div>
+      <span class="label">Personality</span>
+      <div class="grid" style="--min:200px;margin-top:12px">
+        <div class="trait"><b>Fresh</b><span class="muted small">New life for old places. Bright, never dusty.</span></div>
+        <div class="trait"><b>Clear</b><span class="muted small">Prices, steps and rules said plainly, up front.</span></div>
+        <div class="trait"><b>Forward</b><span class="muted small">Smart tools and a modern look, used to make things easier.</span></div>
+        <div class="trait"><b>Local</b><span class="muted small">Rooted in Dammam, Khobar and Dhahran.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="chapter" id="logo">
+    <div class="ch-head"><span class="ch-num">02</span><h2>Logo</h2>
+      <p class="muted">The Opening: a room drawn in one stroke (the space we list), one corner left open (idle becomes available), and a dot of light at the opening (the event that brings it back to life). The full-colour logo is a Deep Ink tile with a Mint opening and a Lime dot (as on the final poster and pitch deck). Master files are in the brand kit under assets/logo/svg.</p></div>
+    <div class="grid" style="--min:220px">
+      <div class="logo-slot" style="background:#F5F7FC;border-color:#E3E7F2"><span class="tagph">Primary · on light</span><span class="ph" style="font-size:34px;color:#0B1240"><span class="ph-mark"></span>Masa7a</span></div>
+      <div class="logo-slot" style="background:var(--g-glow);border-color:#2A3484"><span class="tagph">Reversed · on dark</span><span class="ph" style="font-size:34px;color:#FFFFFF"><span class="ph-mark"></span>Masa7a</span></div>
+      <div class="logo-slot" style="background:#03F2AA;border-color:transparent"><span class="tagph">Deep Ink on Mint</span><span class="ph flat" style="font-size:34px;color:#0B1240"><svg class="gly" viewBox="0 0 80 80" aria-hidden="true"><path d="M50 12 H22 A10 10 0 0 0 12 22 V58 A10 10 0 0 0 22 68 H58 A10 10 0 0 0 68 58 V30" fill="none" stroke="#0B1240" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="68" cy="12" r="8.25" fill="#0B1240"/></svg>Masa7a</span></div>
+      <div class="logo-slot" style="background:#0B1240;border-color:#2A3484"><span class="tagph">White on Deep Ink</span><span class="ph flat" style="font-size:34px;color:#FFFFFF"><svg class="gly" viewBox="0 0 80 80" aria-hidden="true"><path d="M50 12 H22 A10 10 0 0 0 12 22 V58 A10 10 0 0 0 22 68 H58 A10 10 0 0 0 68 58 V30" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="68" cy="12" r="8.25" fill="#FFFFFF"/></svg>Masa7a</span></div>
+    </div>
+    <div class="box"><span class="label">App icons</span>
+      <div class="icon-row">
+        <figure><span class="ph-mark" style="font-size:82px"></span>Deep Ink (default)</figure>
+        <figure><span class="ph-mark m-dark" style="font-size:82px;box-shadow:0 0 0 1px #2A3484"></span>Dark · Cloud glyph, Mint dot</figure>
+        <figure><span class="ph-mark m-mint" style="font-size:82px"></span>Mint</figure>
+      </div>
+      <p class="small muted">The default icon is a Deep Ink tile with a Mint opening and a Lime dot. The dark variant uses a Cloud glyph for very small sizes; the Mint tile carries a Deep Ink glyph.</p></div>
+    <div class="grid" style="--min:280px">
+      <div class="box"><span class="label">Construction</span>
+        <ul class="list small"><li>Room keyline 56 × 56u, stroke 11u with round caps, corner radius 10u.</li><li>Opening of 18u on both sides of the top-right corner.</li><li>Light dot Ø 16.5u, centred on that corner: Lime on the Deep Ink tile, Deep Ink on the Mint tile.</li><li>Wordmark: “Masa7a” with a capital M, Lexend Bold, tracking −3.5%. Never set it all in lowercase.</li></ul></div>
+      <div class="box"><span class="label">Spacing and misuse</span>
+        <ul class="list small"><li>Clear space: half the icon's width on every side.</li><li>Smallest size: icon 24 px, lockup 120 px wide (print 8 mm / 30 mm).</li><li>Four colour versions only (above), plus the three app icons.</li><li>Text and glyphs on Mint or Lime are always Deep Ink.</li><li>Never stretch it, recolour it, rotate the opening, close the room, add effects, or put the tile on the violet gradient.</li></ul></div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="chapter" id="colour">
+    <div class="ch-head"><span class="ch-num">03</span><h2>Colour</h2>
+      <p class="muted">Deep Ink and Cloud do the work, Mint lights things up, Lime adds small sparks, and Electric Violet is saved for the one moment that should stand out.</p></div>
+    <div class="grid" style="--min:280px">
+      <div class="box"><div class="gbar" style="background:var(--g-aurora)"><span class="l">#953EFD</span><span class="r">#3E1DFE</span></div><h4>Electric Violet · the brand gradient</h4><p class="small muted">135°. Hero backgrounds and one accent per page. Never body text, never small labels.</p></div>
+      <div class="box"><div class="gbar" style="background:#0B1240;display:grid;place-items:center"><span style="font:700 34px/1 var(--head);color:#03F2AA;margin-top:-18px">Mint on Deep Ink</span><span class="l">#03F2AA</span><span class="r">#0B1240</span></div><h4>Mint · the primary accent</h4><p class="small muted">Buttons on dark, highlights, icons and the logo stroke. Mint is only for dark backgrounds; on light, text uses Label green.</p></div>
+      <div class="box"><div class="gbar" style="background:var(--g-fresh)"><span class="l">#03F2AA</span><span class="r">#C4FB8D</span></div><h4>Mint to Lime · small fills</h4><p class="small muted">Stripes, progress bars and badges. Text on Mint or Lime is always Deep Ink.</p></div>
+    </div>
+    <div class="box"><span class="label">Website colour guide</span>
+      <div class="scroll"><table><thead><tr><th></th><th>Role</th><th>Name</th><th>Hex</th><th>Use</th></tr></thead><tbody><tr><td><span class="chip-sample" style="background:#0B1240;width:44px;height:28px;padding:0;box-shadow:inset 0 0 0 1px var(--line)"></span></td><td>Primary dark</td><td><b>Deep Ink</b></td><td><code>#0B1240</code></td><td class="muted">Dark sections, headlines, nav, footer</td></tr><tr><td><span class="chip-sample" style="background:#03F2AA;width:44px;height:28px;padding:0;box-shadow:inset 0 0 0 1px var(--line)"></span></td><td>Primary accent</td><td><b>Mint</b></td><td><code>#03F2AA</code></td><td class="muted">Buttons on dark, highlights, icons, logo stroke</td></tr><tr><td><span class="chip-sample" style="background:linear-gradient(135deg,#953EFD,#3E1DFE);width:44px;height:28px;padding:0;box-shadow:inset 0 0 0 1px var(--line)"></span></td><td>Brand accent</td><td><b>Electric Violet</b></td><td><code>#953EFD → #3E1DFE</code></td><td class="muted">Gradients and hero accents. Use sparingly.</td></tr><tr><td><span class="chip-sample" style="background:#C4FB8D;width:44px;height:28px;padding:0;box-shadow:inset 0 0 0 1px var(--line)"></span></td><td>Secondary accent</td><td><b>Lime</b></td><td><code>#C4FB8D</code></td><td class="muted">Logo dot, small highlights, badges</td></tr><tr><td><span class="chip-sample" style="background:#F5F7FC;width:44px;height:28px;padding:0;box-shadow:inset 0 0 0 1px var(--line)"></span></td><td>Page background</td><td><b>Cloud</b></td><td><code>#F5F7FC</code></td><td class="muted">Light sections</td></tr><tr><td><span class="chip-sample" style="background:#5A6488;width:44px;height:28px;padding:0;box-shadow:inset 0 0 0 1px var(--line)"></span></td><td>Body text (light bg)</td><td><b>Slate</b></td><td><code>#5A6488</code></td><td class="muted">Secondary text</td></tr><tr><td><span class="chip-sample" style="background:#A9B2D6;width:44px;height:28px;padding:0;box-shadow:inset 0 0 0 1px var(--line)"></span></td><td>Body text (dark bg)</td><td><b>Band sub</b></td><td><code>#A9B2D6</code></td><td class="muted">Secondary text on Deep Ink</td></tr><tr><td><span class="chip-sample" style="background:#E3E7F2;width:44px;height:28px;padding:0;box-shadow:inset 0 0 0 1px var(--line)"></span></td><td>Borders</td><td><b>Line</b></td><td><code>#E3E7F2</code></td><td class="muted">Cards, dividers</td></tr><tr><td><span class="chip-sample" style="background:linear-gradient(90deg,#E3FBF3 50%,#EFE8FF 50%);width:44px;height:28px;padding:0;box-shadow:inset 0 0 0 1px var(--line)"></span></td><td>Soft fills</td><td><b>Mint Tint / Violet Tint</b></td><td><code>#E3FBF3 / #EFE8FF</code></td><td class="muted">Callouts, tags, hover states</td></tr><tr><td><span class="chip-sample" style="background:#0A8F6E;width:44px;height:28px;padding:0;box-shadow:inset 0 0 0 1px var(--line)"></span></td><td>Label green</td><td><b>Accent text</b></td><td><code>#0A8F6E</code></td><td class="muted">Eyebrows and big numbers on light backgrounds</td></tr></tbody></table></div>
+      <p class="small muted">Fonts: Lexend 700 for headlines, Inter 400/600 for body.</p></div>
+    <div class="grid" style="--min:300px">
+      <div class="box"><span class="label">Rules</span><ul class="list small">
+        <li>Mint is only for dark backgrounds. On light backgrounds, use #0A8F6E for text.</li>
+        <li>Text on Mint or Lime is always Deep Ink.</li>
+        <li>#0A8F6E on Cloud is about 3.8:1, so use it only for large or bold text (about 24 px and up), not small body copy.</li>
+        <li>Alternate light (Cloud) and dark (Deep Ink) sections. Use only these two background tones.</li>
+        <li>Violet is for the hero or one accent per page, never for body text.</li></ul></div>
+      <div class="box"><span class="label">Button pattern</span>
+        <div class="artboard light" style="padding:14px"><div style="display:flex;gap:10px;flex-wrap:wrap"><span class="btn btn-primary">Find a venue</span><span class="btn btn-secondary">List your space</span></div></div>
+        <div class="artboard dark" style="padding:14px"><div style="display:flex;gap:10px;flex-wrap:wrap"><span class="btn btn-primary">Find a venue</span><span class="btn btn-secondary">List your space</span></div></div>
+        <p class="small muted">Primary on dark is Mint with Ink text. Primary on light is Ink with Mint text. Secondary is a 2 px Line outline with Ink text.</p></div>
+    </div>
+    <div class="box"><span class="label">Balance</span>
+      <div class="ratio"><div style="flex:45;background:#F5F7FC;color:#0B1240">Cloud 45%</div><div style="flex:35;background:#0B1240;color:#F5F7FC">Deep Ink 35%</div><div style="flex:10;background:#03F2AA;color:#0B1240">Mint</div><div style="flex:5;background:#C4FB8D"></div><div style="flex:5;background:var(--g-aurora)"></div></div>
+      <p class="small muted">Two background tones, a tenth of Mint, small sparks of Lime, and violet for a single moment.</p></div>
+    <div class="box"><span class="label">Contrast check (WCAG)</span>
+      <div class="scroll"><table id="contrast"><thead><tr><th>Sample</th><th>Text on background</th><th>Ratio</th><th>Small text (4.5)</th><th>Large text (3)</th></tr></thead><tbody></tbody></table></div></div>
+  </section>
+
+  <!-- 04 -->
+  <section class="chapter" id="type">
+    <div class="ch-head"><span class="ch-num">04</span><h2>Typography</h2>
+      <p class="muted">Two families, both free on Google Fonts. Lexend 700 gives headlines a friendly, open shape; Inter 400/600 keeps body text clear at every size.</p></div>
+    <div class="grid" style="--min:300px">
+      <div class="box fill"><span class="aa" style="font-family:var(--head);font-weight:700">Aa</span><h3>Lexend</h3><p class="small muted">Headlines, titles, numbers and the wordmark. Weights: SemiBold 600 and Bold 700 (Medium 500 for big light moments).</p>
+        <div style="font:600 18px/1.4 var(--head)">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 SAR 480</div></div>
+      <div class="box fill"><span class="aa" style="font-family:var(--body);font-weight:500">Aa</span><h3 style="font-family:var(--body)">Inter</h3><p class="small muted">Body, labels, buttons, forms, tables. Weights: Regular 400 and SemiBold 600 (Medium 500 for small labels).</p>
+        <div style="font:400 19px/1.4 var(--body)">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 SAR 480</div></div>
+    </div>
+    <div>
+      <div class="scale-row"><div><b>Display</b><div class="spec">Lexend Bold · 64 / 66 · −3%</div></div><div style="font:700 clamp(38px,6vw,64px)/1.03 var(--head);letter-spacing:-.03em">Idle space. <span class="gtext">Big night.</span></div></div>
+      <div class="scale-row"><div><b>H1</b><div class="spec">Lexend Bold · 44 / 50 · −2%</div></div><div style="font:700 clamp(30px,4.5vw,44px)/1.12 var(--head);letter-spacing:-.02em">Book by the hour</div></div>
+      <div class="scale-row"><div><b>H2</b><div class="spec">Lexend Bold · 32 / 38</div></div><div style="font:700 clamp(24px,3.5vw,32px)/1.2 var(--head);letter-spacing:-.015em">Value Propositions</div></div>
+      <div class="scale-row"><div><b>H3</b><div class="spec">Lexend SemiBold · 22 / 28</div></div><div style="font:600 22px/1.3 var(--head)">Warehouse loft, Dammam</div></div>
+      <div class="scale-row"><div><b>Body large</b><div class="spec">Inter Regular · 19 / 29</div></div><div style="font:400 19px/29px var(--body)">Distinctive venues booked in minutes, at a clear price, with one point of contact.</div></div>
+      <div class="scale-row"><div><b>Body</b><div class="spec">Inter Regular · 17 / 26</div></div><div style="font:400 17px/26px var(--body)">Owners keep control of which dates are open. We guide permits and handle set-up and cleanup.</div></div>
+      <div class="scale-row"><div><b>Small</b><div class="spec">Inter Medium · 15 / 21</div></div><div style="font:500 15px/21px var(--body)" class="muted">Up to 150 guests · 420 m² · Parking</div></div>
+      <div class="scale-row"><div><b>Label</b><div class="spec">Inter SemiBold · 13 caps · +10%</div></div><div><span class="chip">For property owners</span></div></div>
+      <div class="scale-row"><div><b>Button</b><div class="spec">Inter SemiBold · 16</div></div><div><span class="btn btn-primary">Find a venue</span></div></div>
+    </div>
+    <div class="grid" style="--min:260px">
+      <div class="box"><span class="label">Rules</span><ul class="list small"><li>Sentence case for headlines and buttons.</li><li>Gradient text only on Lexend Bold, 24 px and up: Violet on light, Mint to Lime on dark. One gradient word per page.</li><li>Keep lines to about 65 characters.</li><li>Tighten Lexend at large sizes (−2% to −3%); never tighten Inter.</li></ul></div>
+      <div class="box"><span class="label">Arabic</span><p class="small muted">Arabic fonts and right-to-left layouts come after the English identity is signed off. Every rule here will get an RTL mirror.</p></div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="chapter" id="layout">
+    <div class="ch-head"><span class="ch-num">05</span><h2>Layout and shape</h2><p class="muted">An 8-point spacing system, soft corners and light elevation. Space is the product, so layouts breathe.</p></div>
+    <div class="grid" style="--min:280px">
+      <div class="box"><span class="label">Spacing scale</span>
+        <div style="display:grid;gap:8px">
+          <div class="space-row"><i style="width:4px"></i>4 · hairline gaps</div><div class="space-row"><i style="width:8px"></i>8 · icon to text</div><div class="space-row"><i style="width:16px"></i>16 · inside small cards</div>
+          <div class="space-row"><i style="width:24px"></i>24 · card padding</div><div class="space-row"><i style="width:32px"></i>32 · between groups</div><div class="space-row"><i style="width:48px"></i>48 · between sections</div><div class="space-row"><i style="width:80px"></i>80 · page sections, desktop</div></div></div>
+      <div class="box"><span class="label">Corner radius</span>
+        <div class="radius-demo"><div style="border-radius:8px">8 · tags</div><div style="border-radius:12px">12 · inputs</div><div style="border-radius:16px">16 · cards</div><div style="border-radius:24px">24 · panels</div><div style="border-radius:99px;place-items:center">pill</div></div>
+        <p class="small muted">Buttons and chips are always pills.</p></div>
+      <div class="box"><span class="label">Elevation</span>
+        <div class="shadow-demo dark"><div style="border:1px solid var(--line)">Flat · border</div><div style="box-shadow:var(--glow-mint)">Mint glow · accent</div></div>
+        <div class="shadow-demo light"><div style="border:1px solid var(--line)">Flat · border</div><div style="box-shadow:var(--shadow-1)">Level 1 · cards</div><div style="box-shadow:var(--shadow-2)">Level 2 · popovers</div></div>
+        <p class="small muted">On dark, cards sit on borders; the Mint glow is a dark-only accent. On light, shadows are tinted with Deep Ink, never pure black.</p></div>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section class="chapter" id="graphics">
+    <div class="ch-head"><span class="ch-num">06</span><h2>Graphic elements</h2><p class="muted">Three recurring devices give the futuristic feel: a violet glow on Deep Ink, a fading grid, and Mint and Lime lines. Use one or two per layout, not all three.</p></div>
+    <div class="grid" style="--min:240px">
+      <figure class="mock"><div class="gfx dark"><div class="o" style="width:55%;aspect-ratio:1;right:-12%;top:-22%;background:var(--g-aurora);opacity:.45"></div></div>
+        <figcaption><b>Violet glow.</b> One blurred Electric Violet circle, 30–50% opacity, partly off the edge of a Deep Ink section. The hero moment of the page.</figcaption></figure>
+      <figure class="mock"><div class="gfx dark"><div class="f-grid" style="background-size:6cqw 6cqw;--grid:rgb(245 247 252 / .14)"></div></div>
+        <figcaption><b>Fading grid.</b> A thin grid that fades out from one point; it stands for floor plans and space.</figcaption></figure>
+      <figure class="mock"><div class="gfx dark" style="display:grid;place-items:center;gap:3cqw;align-content:center">
+          <span style="width:60%;height:2.2cqw;border-radius:99px;background:var(--g-fresh)"></span><span style="width:45%;height:2.2cqw;border-radius:99px;background:#03F2AA"></span><span style="width:30%;height:2.2cqw;border-radius:99px;background:#C4FB8D"></span></div>
+        <figcaption><b>Mint and Lime lines.</b> Short rounded bars as dividers, progress and section markers.</figcaption></figure>
+    </div>
+    <div class="box"><span class="label">Icons</span>
+      <div class="icons">
+        <div><svg><use href="#i-search"/></svg>Search</div><div><svg><use href="#i-cal"/></svg>Booking</div><div><svg><use href="#i-users"/></svg>Guests</div><div><svg><use href="#i-pin"/></svg>Location</div>
+        <div><svg><use href="#i-shield"/></svg>Vetted</div><div><svg><use href="#i-key"/></svg>Owner</div><div><svg><use href="#i-chat"/></svg>Assistant</div><div class="on"><svg><use href="#i-spark"/></svg>AI · active</div></div>
+      <p class="small muted">Outline icons, 24 px grid, 1.75 px stroke, round ends. Cloud on dark and Deep Ink on light; Mint when active on dark; Label green on light.</p></div>
+    <div class="box"><span class="label">Photography</span>
+      <p class="small muted">Real spaces in natural light, shot wide to show size: raw warehouses, rooftops at dusk, heritage courtyards. Show the space empty and then set up (before and after). No stock people posing; if people appear, they're mid-event.</p></div>
+  </section>
+
+  <!-- 07 -->
+  <section class="chapter" id="components">
+    <div class="ch-head"><span class="ch-num">07</span><h2>Components</h2><p class="muted">Core pieces for the app, the website and the canvases. The same components and tokens, shown in the dark theme and then the light theme.</p></div>
+    <div class="artboard dark" id="comp-dark">
+      <span class="board-tag">Dark section · Deep Ink</span>
+      <div class="grid" style="--min:300px">
+        <div class="box" style="gap:16px"><span class="label">Buttons</span>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="btn btn-primary btn-lg" type="button">Find a venue</button><button class="btn btn-primary" type="button">Book</button><button class="btn btn-primary btn-sm" type="button">Save</button></div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn btn-secondary" type="button">List your space</button><button class="btn btn-ghost" type="button">Compare</button><button class="btn" type="button" disabled>Sold out</button></div>
+          <p class="small muted">One primary button per screen: Mint with Ink text on dark, Ink with Mint text on light. Secondary is a 2 px Line outline for the other path (renter vs owner).</p></div>
+        <div class="box" style="gap:16px"><span class="label">Tags and status</span>
+          <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip">Permit-ready</span><span class="chip cyan">150 guests</span><span class="chip line">Available Friday</span></div>
+          <div style="display:flex;gap:10px;align-items:center"><span class="ai">AI</span><span class="small muted">Marks every AI feature: matching, previews, price tips, the assistant.</span></div>
+          <div class="toast"><i></i>Booking confirmed for Friday, 7 pm</div></div>
+        <div class="box" style="gap:14px"><span class="label">Form</span>
+          <label class="field" for="f-event">Describe your event<input id="f-event" value="Product launch, 150 guests, Friday evening"><span class="hint">We'll match spaces that fit.</span></label>
+          <label class="field" for="f-city">City<select id="f-city"><option>Al Khobar</option><option>Dammam</option><option>Dhahran</option></select></label></div>
+      </div>
+      <div class="grid" style="--min:300px">
+        <div class="venue"><div class="img"><span class="chip">Permit-ready</span></div><div class="body">
+          <h3 style="font-size:20px">Warehouse loft, Dammam</h3><div class="muted small">Up to 150 guests · 420 m² · Parking</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span><b class="price">SAR 480</b><span class="muted small"> / hour</span></span><button class="btn btn-primary btn-sm" type="button">Book</button></div>
+          <div class="small muted"><span class="ai">AI</span> Set-up preview available</div></div></div>
+        <div class="canvas-card"><div class="stripe"></div><div class="in">
+          <div style="display:flex;gap:10px;align-items:center"><span class="badge">2</span><h3 style="font-size:20px">Value Propositions</h3></div>
+          <span class="chip" style="justify-self:start">For renters</span>
+          <ul class="list"><li>Distinctive, affordable venues</li><li>Hourly or daily, at a clear price</li><li><span class="ai">AI</span> Describe your event, get matched spaces</li></ul>
+          <span class="small muted">Canvas card for the BMC and VPC.</span></div></div>
+        <div style="display:grid;gap:12px;align-content:start">
+          <div class="navbar"><span class="ph" style="font-size:16px"><span class="ph-mark"></span>Masa7a</span><span class="links"><span>Spaces</span><span>For owners</span><span>How it works</span></span><span class="btn btn-primary btn-sm">Find a venue</span></div>
+          <p class="small muted">Website header. Logo top-left, one primary action on the right. Prices are big numbers: Mint on dark, Label green #0A8F6E on light.</p></div>
+      </div>
+    </div>
+    <div class="artboard light" id="comp-light"></div>
+  </section>
+
+  <!-- 08 -->
+  <section class="chapter" id="voice">
+    <div class="ch-head"><span class="ch-num">08</span><h2>Voice and tone</h2><p class="muted">We sound like a helpful local who knows every good space in town: clear, upbeat and specific.</p></div>
+    <div class="grid" style="--min:250px">
+      <div class="box fill"><h4>Say the number</h4><p class="small muted">Prices, guest counts and timings up front.</p></div>
+      <div class="box fill"><h4>Lead with the space</h4><p class="small muted">Describe what it feels like to be there, then the details.</p></div>
+      <div class="box fill"><h4>Keep it short</h4><p class="small muted">One idea per sentence. Verbs on buttons.</p></div>
+      <div class="box fill"><h4>Talk to two people</h4><p class="small muted">Renters want ease and wow; owners want income and safety.</p></div>
+    </div>
+    <div class="grid" style="--min:300px">
+      <div class="say"><span class="label">Renters</span><div class="yes">Rooftop on the Corniche. 120 guests, SAR 520 an hour, permit-ready.</div><div class="no">Discover premium curated event solutions for your unique needs.</div></div>
+      <div class="say"><span class="label">Owners</span><div class="yes">Your empty warehouse can earn on weekends. No upfront fee; we only take a commission.</div><div class="no">Leverage our innovative platform to monetize underutilized assets.</div></div>
+      <div class="say"><span class="label">Buttons and messages</span><div class="yes">Find a venue · List your space · Booking confirmed for Friday, 7 pm</div><div class="no">Submit · Click here · Your request has been processed successfully</div></div>
+    </div>
+    <div class="box"><span class="label">Words we use</span>
+      <p class="small"><b>Space, venue, book, by the hour, set-up, permit-ready, owner, host, event.</b> <span class="muted">Avoid: assets, solutions, leverage, synergy, premium (show it instead).</span></p></div>
+  </section>
+
+  <!-- 09 -->
+  <section class="chapter" id="applications">
+    <div class="ch-head"><span class="ch-num">09</span><h2>Applications</h2><p class="muted">How it comes together, dark-first with light versions where the product needs them. Venue names, prices and messages are examples.</p></div>
+    <div class="mocks" id="mocks"></div>
+  </section>
+
+  <!-- 10 -->
+  <section class="chapter" id="tokens">
+    <div class="ch-head"><span class="ch-num">10</span><h2>Design tokens</h2><p class="muted">The website colour guide as CSS variables. The prototype's <code>src/styles/tokens.css</code> maps onto the same values.</p></div>
+    <div class="tok"><button class="btn btn-ghost btn-sm copy" id="copy" type="button">Copy CSS</button><pre id="tok"></pre></div>
+  </section>
+
+  <footer>Masa7a · Brand identity v3.0 · Violet &amp; Mint · December 2026 · Logo: The Opening</footer>
+</main>
+
+<script>
+const TOKENS = `/* Masa7a website colour guide (v3.0 Violet & Mint). */
+:root{
+  --ink:#0B1240; --mint:#03F2AA; --violet:#953EFD; --violet-deep:#3E1DFE;
+  --lime:#C4FB8D; --cloud:#F5F7FC; --slate:#5A6488; --band-sub:#A9B2D6;
+  --line:#E3E7F2; --mint-tint:#E3FBF3; --violet-tint:#EFE8FF; --label:#0A8F6E;
+  --grad:linear-gradient(135deg,#953EFD,#3E1DFE);
+  --font-head:'Lexend',sans-serif; --font-body:'Inter',sans-serif;
+}
+/* Buttons: primary on dark = Mint bg, Ink text; primary on light = Ink bg, Mint text;
+   secondary = 2px Line outline, Ink text. */`;
+document.getElementById("tok").textContent = TOKENS;
+document.getElementById("copy").addEventListener("click", e => {
+  const b = e.currentTarget;
+  navigator.clipboard.writeText(TOKENS).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy CSS", 1600); })
+    .catch(() => { const r = document.createRange(); r.selectNodeContents(document.getElementById("tok")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected, press Ctrl+C"; });
+});
+
+/* theme: dark by default; the button switches the page (forced .dark / .light panels keep their theme) */
+const themeBtn = document.getElementById("theme");
+themeBtn.addEventListener("click", () => {
+  const light = document.documentElement.getAttribute("data-theme") !== "light";
+  if (light) document.documentElement.setAttribute("data-theme", "light"); else document.documentElement.removeAttribute("data-theme");
+  themeBtn.textContent = light ? "Dark view" : "Light view";
+  themeBtn.setAttribute("aria-pressed", String(light));
+});
+
+/* components: the light artboard is a copy of the dark one */
+document.getElementById("comp-light").innerHTML = document.getElementById("comp-dark").innerHTML
+  .replace("Dark section · Deep Ink", "Light section · Cloud").replace(/"f-(event|city)"/g, '"fl-$1"');
+
+/* contrast table, computed */
+function lum(hex) { const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; }
+function ratio(a, b) { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); }
+const PAIRS = [
+  "Deep Ink sections",
+  ["#F5F7FC", "#0B1240", "Cloud on Deep Ink (headlines)"], ["#A9B2D6", "#0B1240", "Band sub on Deep Ink (secondary text)"], ["#03F2AA", "#0B1240", "Mint on Deep Ink (accents, primary on light)"],
+  "Mint, Lime and Violet fills",
+  ["#0B1240", "#03F2AA", "Deep Ink on Mint (primary on dark)"], ["#0B1240", "#C4FB8D", "Deep Ink on Lime (badges)"], ["#FFFFFF", "#953EFD", "White on Electric Violet (hero headline only)"], ["#FFFFFF", "#03F2AA", "White on Mint: never"],
+  "Cloud sections",
+  ["#0B1240", "#F5F7FC", "Deep Ink on Cloud"], ["#5A6488", "#F5F7FC", "Slate on Cloud"], ["#0A8F6E", "#F5F7FC", "Label green on Cloud (bold or 24 px+)"], ["#953EFD", "#F5F7FC", "Violet on Cloud: big headline words only"], ["#03F2AA", "#F5F7FC", "Mint on Cloud: never, use #0A8F6E"]];
+document.querySelector("#contrast tbody").innerHTML = PAIRS.map(p => {
+  if (typeof p === "string") return `<tr><td class="grp" colspan="5">${p}</td></tr>`;
+  const [fg, bg, name] = p, r = ratio(fg, bg), ok = (v, t) => `<span class="${v >= t ? "pass" : "fail"}">${v >= t ? "Pass" : "Fail"}</span>`;
+  return `<tr><td><span class="chip-sample" style="color:${fg};background:${bg};box-shadow:inset 0 0 0 1px var(--line)">Aa</span></td><td>${name}</td><td style="font-variant-numeric:tabular-nums">${r.toFixed(2)} : 1</td><td>${ok(r, 4.5)}</td><td>${ok(r, 3)}</td></tr>`;
+}).join("");
+
+/* applications */
+const AU = "linear-gradient(135deg,#953EFD,#3E1DFE)", FR = "linear-gradient(110deg,#03F2AA,#C4FB8D)";
+const GLY = (c, dot = c) => `<svg class="gly" viewBox="0 0 80 80" aria-hidden="true"><path d="M50 12 H22 A10 10 0 0 0 12 22 V58 A10 10 0 0 0 22 68 H58 A10 10 0 0 0 68 58 V30" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="68" cy="12" r="8.25" fill="${dot}"/></svg>`;
+/* ph(size, wordmark colour, version): "tile" = Deep Ink tile (default), "flat" = one-colour glyph */
+const ph = (size, color = "#0B1240", v = "tile") => v === "flat"
+  ? `<span class="ph flat" style="font-size:${size};color:${color}">${GLY(color)}Masa7a</span>`
+  : `<span class="ph" style="font-size:${size};color:${color}"><span class="ph-mark"></span>Masa7a</span>`;
+const phone = (t) => `<figure class="mock"><div class="frame phone ${t}">
+    <div class="layer" style="padding:6cqw;gap:3.5cqw;font-size:4cqw">
+      <div style="display:flex;justify-content:space-between;align-items:center">${ph("4.6cqw", t === "dark" ? "#F5F7FC" : "#0B1240")}<span style="width:9cqw;aspect-ratio:1;border-radius:50%;background:${FR}"></span></div>
+      <div class="disp" style="font-size:8.5cqw">Find your space</div>
+      <div class="glass" style="padding:3.2cqw 4cqw;border-radius:99px;color:var(--slate);display:flex;gap:2cqw;align-items:center"><svg style="width:4.5cqw;height:4.5cqw"><use href="#i-search"/></svg>Product launch, 150 guests</div>
+      <div style="display:flex;gap:2cqw">${["Khobar", "Friday", "150+"].map(t => `<span style="font:600 3.2cqw/1 var(--body);padding:2cqw 3cqw;border-radius:99px;background:var(--tint-mint)">${t}</span>`).join("")}</div>
+      ${[["Rooftop, Corniche", "SAR 520"], ["Warehouse loft, Dammam", "SAR 480"]].map(([n, p]) => `
+        <div style="background:var(--surface);border:1px solid var(--line);border-radius:4cqw;overflow:hidden;box-shadow:0 1px 2px rgb(11 18 64 / .08)">
+          <div style="height:22cqw;background:${FR}"></div>
+          <div style="padding:3cqw 3.5cqw;display:flex;justify-content:space-between;align-items:center"><div><div style="font:600 4.2cqw/1.2 var(--head)">${n}</div><div style="font-size:3.2cqw;color:var(--slate)"><span class="fai">AI</span> 96% match</div></div><b style="font:700 4.4cqw var(--head);color:var(--accent)">${p}</b></div></div>`).join("")}
+    </div></div><figcaption>App: search results, ${t} theme</figcaption></figure>`;
+
+document.getElementById("mocks").innerHTML = `
+  <figure class="mock"><div class="frame sq dark">
+    <div class="f-orb" style="left:-20%;top:-18%;width:70%;aspect-ratio:1;background:${AU};opacity:.3"></div><div class="f-grid"></div>
+    <div class="layer"><span class="ftag">New in Al Khobar</span>
+      <div class="disp" style="font-size:12cqw;margin-top:auto">Idle space.<br><span class="gtext">Big night.</span></div>
+      <div style="font-size:4cqw;color:var(--slate);max-width:82%">Warehouses, rooftops and heritage houses, ready to book by the hour.</div>
+      <div style="margin-top:2cqw">${ph("4cqw", "#FFFFFF")}</div></div></div><figcaption>Instagram post, 1:1 · dark</figcaption></figure>
+
+  <figure class="mock"><div class="frame story light" style="background:#03F2AA">
+    <div class="f-orb" style="left:30%;top:55%;width:90%;aspect-ratio:1;background:#FFFFFF;opacity:.35"></div>
+    <div class="layer" style="padding:9cqw;color:#0B1240">${ph("5cqw", "#0B1240", "flat")}
+      <div class="disp" style="font-size:16cqw;margin-top:auto">Book by the hour.</div>
+      <div style="font-size:5.5cqw">Venues from <b>SAR 350 / hour</b>, permit guidance included.</div>
+      <span class="fbtn" style="font-size:5.5cqw;margin-top:4cqw;background:#0B1240;color:#03F2AA">Find a venue →</span>
+      <div style="font-size:4.2cqw;margin-top:2cqw"><span class="fai" style="font-size:3.6cqw;background:#0B1240;color:#C4FB8D">AI</span> Describe your event, get matched in minutes.</div></div></div><figcaption>Story, 9:16 · Deep Ink on Mint</figcaption></figure>
+
+  ${phone("dark")}
+  ${phone("light")}
+
+  <figure class="mock span2"><div class="frame wide dark">
+    <div class="f-orb" style="left:58%;top:-40%;width:55%;aspect-ratio:1;background:${AU};opacity:.3"></div><div class="f-grid"></div>
+    <div class="layer" style="padding:4.5cqw 5cqw;gap:1.6cqw">
+      <div style="display:flex;justify-content:space-between;align-items:center">${ph("1.8cqw", "#FFFFFF")}<div style="display:flex;gap:2.4cqw;font:500 1.5cqw var(--body);color:var(--slate);align-items:center"><span>Spaces</span><span>For owners</span><span>How it works</span><span class="fbtn" style="font-size:1.4cqw;padding:1.1cqw 1.8cqw">Find a venue</span></div></div>
+      <div style="margin-top:auto;display:grid;gap:1.6cqw;max-width:62%">
+        <span class="ftag" style="font-size:1.2cqw;padding:.8cqw 1.2cqw">Dammam · Khobar · Dhahran</span>
+        <div class="disp" style="font-size:6.2cqw">Idle space,<br><span class="gtext">revived.</span></div>
+        <div style="font-size:1.8cqw;color:var(--slate)">Book distinctive venues by the hour, with permit guidance and set-up handled.</div>
+        <div style="display:flex;gap:1.2cqw"><span class="fbtn" style="font-size:1.5cqw;padding:1.3cqw 2.2cqw">Find a venue</span><span class="fbtn" style="font-size:1.5cqw;padding:1.3cqw 2.2cqw;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)">List your space</span></div>
+      </div></div></div><figcaption>Website hero, desktop · dark</figcaption></figure>
+
+  <figure class="mock"><div class="frame sq light" style="background:#FFFFFF">
+    <div style="position:absolute;inset:0 0 auto;height:2.2cqw;background:${FR}"></div>
+    <div class="layer" style="gap:4cqw"><span class="ftag" style="background:#E3FBF3;border-color:transparent">For property owners</span>
+      <div class="disp" style="font-size:10cqw">Empty months, <span class="gtext">earning</span> again.</div>
+      <div style="display:grid;gap:2.4cqw;font-size:4.3cqw;margin-top:auto">
+        ${["Free photos and listing", "Commission only, no upfront fee", "Vetted renters and insurance"].map(t => `<div style="display:flex;gap:2.6cqw;align-items:center"><span style="width:3cqw;height:3cqw;border-radius:50%;background:#0A8F6E;flex:none"></span>${t}</div>`).join("")}</div>
+      <span class="fbtn">List your space</span></div></div><figcaption>Owner flyer · light (one violet word)</figcaption></figure>
+
+  <figure class="mock span2"><div class="frame wide dark">
+    <div class="f-orb" style="left:62%;top:-30%;width:50%;aspect-ratio:1;background:${AU};opacity:.28"></div><div class="f-grid"></div>
+    <div class="layer" style="padding:5cqw;gap:1.8cqw;justify-content:center">
+      <span class="ftag" style="font-size:1.5cqw;padding:.9cqw 1.4cqw">BUS 200 · Deliverable 3</span>
+      <div class="disp" style="font-size:7cqw;max-width:75%">Business Model <span class="gtext">Canvas</span></div>
+      <div style="font-size:2.2cqw;color:var(--slate);max-width:60%">Turning overlooked properties in the Eastern Province into bookable event venues.</div>
+      <div style="display:flex;gap:1.2cqw;margin-top:2cqw">${[FR, "#03F2AA", "#C4FB8D"].map(g => `<span style="width:9cqw;height:1.2cqw;border-radius:99px;background:${g}"></span>`).join("")}</div>
+      <span style="position:absolute;right:5cqw;bottom:4.5cqw">${ph("1.8cqw", "#FFFFFF")}</span></div></div><figcaption>Presentation title slide, 16:9 · dark</figcaption></figure>
+
+  <figure class="mock"><div style="display:grid;gap:12px">
+    <div class="frame biz dark">
+      <div class="f-orb" style="left:55%;top:-45%;width:65%;aspect-ratio:1;background:${AU};opacity:.3"></div>
+      <div class="layer" style="padding:7cqw;justify-content:space-between">${ph("6cqw", "#FFFFFF")}<div style="font-size:4cqw;color:var(--slate)">Idle space, <span style="color:#03F2AA;font-weight:600">revived.</span></div></div></div>
+    <div class="frame biz light" style="background:#FFFFFF">
+      <div style="position:absolute;left:0;top:0;bottom:0;width:2cqw;background:${FR}"></div>
+      <div class="layer" style="padding:7cqw 7cqw 7cqw 10cqw;gap:1.2cqw;justify-content:center">
+        <div style="font:700 6cqw/1.1 var(--head)">Your Name</div><div style="font-size:4cqw;color:var(--slate)">Venue partnerships</div>
+        <div style="font-size:3.6cqw;margin-top:3cqw;line-height:1.6">name@masa7a.sa<br>+966 5X XXX XXXX<br>Al Khobar, Eastern Province</div></div></div></div>
+    <figcaption>Business card, front (dark) and back (light)</figcaption></figure>`;
+</script>

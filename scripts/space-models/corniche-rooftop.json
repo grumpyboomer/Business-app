@@ -1,0 +1,12 @@
+{
+  "space": "corniche-rooftop",
+  "src": "./models/corniche-rooftop-dollhouse.glb",
+  "alt": "3D dollhouse of the roof terrace: the four sand sails on nine masts, the glass lift, the white service block and the olive trees",
+  "orbit": "225deg 55deg 45m",
+  "spots": {
+    "street": "-6.0m 0.0m -13.5m",
+    "lift-edge": "-9.8m 2.6m -1.5m",
+    "under-sails": "1.5m 2.6m -4.9m",
+    "lounge-corner": "9.0m 2.6m -0.1m"
+  }
+}

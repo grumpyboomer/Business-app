@@ -1,0 +1,27 @@
+{
+  "space": "daylight-styling-studio",
+  "short": "Studio",
+  "captions": {
+    "outside": "Outside: the white front with the glass door and parking for 4.",
+    "lounge": "Lounge set: cream sofas in the corner of the curtained windows.",
+    "floor": "Studio floor: the red paper backdrop, the wardrobe rail and the white cyc corner.",
+    "styling": "Styling corner: the arched mirror, the armchair and the changing room door."
+  },
+  "view": { "x": [-10.5, 15.5], "y": [-1, 13.5] },
+  "shapes": [
+    { "kind": "street", "rect": { "x": [-10.5, -9], "y": [-1, 13.5] } },
+    { "kind": "green", "rect": { "x": [-1, 15.25], "y": [10.25, 13] } },
+    { "kind": "floor", "rect": { "x": [0, 15], "y": [0, 10] } },
+    { "kind": "open", "rect": { "x": [11, 15], "y": [0, 4.4] } },
+    { "kind": "open", "rect": { "x": [1.2, 4.0], "y": [5.9, 9.4] } },
+    { "kind": "service", "rect": { "x": [12.15, 15], "y": [5.6, 10] } },
+    { "kind": "wall", "points": [[12.15, 7.65], [15, 7.65]] },
+    { "kind": "edge", "points": [[0, 2.2], [0, 4.6]] },
+    { "kind": "edge", "points": [[0, 5.4], [0, 7.8]] },
+    { "kind": "edge", "points": [[1.0, 10], [3.4, 10]] },
+    { "kind": "edge", "points": [[4.4, 10], [6.8, 10]] },
+    { "kind": "edge", "points": [[7.8, 10], [10.2, 10]] },
+    { "kind": "opening", "points": [[0, 0.5], [0, 1.7]] },
+    { "kind": "tree", "points": [[3.9, 11.6], [7.3, 11.6], [11.0, 11.6]] }
+  ]
+}

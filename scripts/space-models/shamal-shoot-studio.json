@@ -1,0 +1,12 @@
+{
+  "space": "shamal-shoot-studio",
+  "src": "./models/shamal-shoot-studio-dollhouse.glb",
+  "alt": "3D dollhouse of the shooting studio: the white cyclorama with two armchairs, the podcast bookshelf set, the LED chair set and the desk set in the hall, with the reception and the make-up room at the front",
+  "orbit": "-130deg 55deg 36m",
+  "spots": {
+    "street": "-10.6m 2.6m -2.0m",
+    "cyclorama": "0.9m 2.6m -2.6m",
+    "podcast-set": "6.5m 2.6m 2.6m",
+    "makeup-room": "-6.1m 2.6m 4.4m"
+  }
+}

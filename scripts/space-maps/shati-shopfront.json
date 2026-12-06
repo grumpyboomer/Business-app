@@ -1,0 +1,17 @@
+{
+  "space": "shati-shopfront",
+  "view": { "x": [-13, 16], "y": [-2.5, 10.5] },
+  "shapes": [
+    { "kind": "street", "rect": { "x": [-13, -3], "y": [-2.5, 10.5] } },
+    { "kind": "floor", "rect": { "x": [0, 15], "y": [0, 8] } },
+    { "kind": "upper", "rect": { "x": [6.4, 15], "y": [0, 8] } },
+    { "kind": "open", "rect": { "x": [11, 15], "y": [0, 4] } },
+    { "kind": "service", "rect": { "x": [11, 15], "y": [4, 8] } },
+    { "kind": "service", "rect": { "x": [1, 6.4], "y": [6.9, 8] } },
+    { "kind": "edge", "points": [[0, 0.4], [0, 7.6]] },
+    { "kind": "edge", "points": [[6.4, 0], [6.4, 6.9]] },
+    { "kind": "opening", "points": [[0, 3.1], [0, 4.9]] },
+    { "kind": "opening", "points": [[15, 4.3], [15, 5.3]] },
+    { "kind": "tree", "points": [[-1.4, -1.0], [-1.4, 9.0]] }
+  ]
+}

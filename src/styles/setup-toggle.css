@@ -1,0 +1,36 @@
+/* Space page: the set-up preview toggle on the photo (Baraa, 6 Dec). A slowly turning Aurora ring
+   around a soft, still Aurora-tinted disc; on, the disc takes the full Aurora fill with a Deep Ink
+   icon. The ring turns with transform only; Reduce Motion stops it. */
+.st-btn { perspective: 320px; }
+.st-face {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 9999px;
+  box-shadow: var(--glass-shadow);
+  backface-visibility: hidden;
+}
+.st-ring {
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(from 0deg, var(--sr-mint), var(--sr-cyan), var(--sr-mint), var(--sr-cyan), var(--sr-mint));
+  animation: st-turn 6s linear infinite;
+}
+.st-disc {
+  position: absolute;
+  inset: 2.5px;
+  border-radius: 9999px;
+  background:
+    linear-gradient(110deg, color-mix(in srgb, var(--sr-mint) 24%, transparent), color-mix(in srgb, var(--sr-cyan) 24%, transparent)),
+    var(--c-white);
+}
+.st-icon { position: relative; color: var(--c-ink); }
+.st-face[data-on] .st-disc { background: var(--sr-gradient-aurora); }
+.st-face[data-on] .st-icon { color: var(--sr-ink); }
+
+@keyframes st-turn { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .st-ring { animation: none; } }
+html[data-reduce-motion] .st-ring { animation: none; }

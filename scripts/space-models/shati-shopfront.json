@@ -1,0 +1,12 @@
+{
+  "space": "shati-shopfront",
+  "src": "./models/shati-shopfront-dollhouse.glb",
+  "alt": "3D dollhouse of the two-storey studio shop: the tall glass front, the double-height white studio with its oak stair and 2 round columns, the gallery lounge with white sofas and a striped rug, the prep room, the worktable and kitchenette below, and the forecourt with 2 palms",
+  "orbit": "-120deg 48deg 40m",
+  "spots": {
+    "forecourt": "-18.5m 2.5m 0.0m",
+    "studio": "-4.9m 2.6m -0.2m",
+    "gallery": "-0.2m 6.2m 1.6m",
+    "kitchenette": "5.4m 5.6m -2.0m"
+  }
+}

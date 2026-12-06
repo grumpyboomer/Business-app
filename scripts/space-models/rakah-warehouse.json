@@ -1,0 +1,12 @@
+{
+  "space": "rakah-warehouse",
+  "src": "./models/rakah-warehouse-dollhouse.glb",
+  "alt": "3D dollhouse of the steel warehouse: the open hall with its blue steel frame and roller doors, the pallet racks on the back wall, the washroom annex, the paved yard with 50 parking bays, the gate and three palms",
+  "orbit": "225deg 55deg 95m",
+  "spots": {
+    "side-yard": "-25.5m 2.6m -12.0m",
+    "entrance": "-32.5m 2.6m 5.5m",
+    "hall-front": "-13.5m 2.6m 5.5m",
+    "hall-back": "9.5m 2.6m 5.5m"
+  }
+}

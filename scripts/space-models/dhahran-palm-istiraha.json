@@ -1,0 +1,12 @@
+{
+  "space": "dhahran-palm-istiraha",
+  "src": "./models/dhahran-palm-istiraha-dollhouse.glb",
+  "alt": "3D dollhouse of the walled palm garden: the fountain court at the gate, the event lawn with its stage, the majlis tent and kitchen, four timber chalets and the family garden under the palm grove",
+  "orbit": "-54deg 50deg 90m",
+  "spots": {
+    "entrance": "-23.5m 2.6m 0m",
+    "lawn": "-3m 2.6m 0m",
+    "majlis": "-7m 2.6m -20m",
+    "family": "16.5m 2.6m 11.5m"
+  }
+}

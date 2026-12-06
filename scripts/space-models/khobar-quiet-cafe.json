@@ -1,0 +1,12 @@
+{
+  "space": "khobar-quiet-cafe",
+  "src": "./models/khobar-quiet-cafe-dollhouse.glb",
+  "alt": "3D dollhouse of the two-storey café: the rentable gallery floor with the planter island, the family booths behind the oak screen and the coffee station, over the double-height café front with its white stair",
+  "orbit": "-125deg 55deg 34m",
+  "spots": {
+    "street": "-10.4m 2.6m 0.0m",
+    "cafe-entrance": "-4.0m 2.6m -2.9m",
+    "upper-lounge": "-0.4m 6.5m -2.4m",
+    "family-corner": "2.2m 6.5m 2.3m"
+  }
+}

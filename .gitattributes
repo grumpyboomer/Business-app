@@ -1,0 +1,12 @@
+# Binary files: never convert line endings (a few small PDFs look like text to git).
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.ttf  binary
+*.woff binary
+*.woff2 binary
+*.mp4  binary
+*.zip  binary
+*.docx binary
+*.pptx binary

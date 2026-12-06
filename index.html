@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Masa7a alpha prototype: idle spaces in Al Khobar, Dammam and Dhahran, booked by the hour or day." />
+    <!-- Installed (Home Screen) app: full screen, content runs under the status bar. -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Masa7a" />
+    <!-- Kept in step with the in-app theme by components/ThemeToggle.tsx. -->
+    <meta name="theme-color" content="#F5F7FC" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon-180x180.png" />
+    <title>Masa7a · Alpha prototype</title>
+    <script>
+      // Apply the light/dark theme before the first paint (see components/ThemeToggle.tsx): the
+      // saved choice if there is one, otherwise the phone's own appearance (6 Dec, UI-9).
+      try {
+        var saved = localStorage.getItem('masa7a-theme')
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (dark) {
+          document.documentElement.dataset.theme = 'dark'
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0B1240')
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+# Cloudflare Pages: deploy from this folder so functions/ (the /api/assistant endpoint) goes up with dist/.
+#   npm run build && npx wrangler pages deploy --branch iphone-integration
+# The Claude key is a Pages secret, never in this file:
+#   npx wrangler pages secret put ANTHROPIC_API_KEY --project-name masa7a-iphone
+name = "masa7a-iphone"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-09-25"

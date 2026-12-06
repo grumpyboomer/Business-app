@@ -1,0 +1,14 @@
+{
+  "space": "dammam-industrial-loft",
+  "src": "./models/dammam-industrial-loft-dollhouse.glb",
+  "alt": "3D dollhouse of the brick loft: the open hall with no columns, the white service block with the oak mezzanine and stair, the truck door, the plaza trees and the car park",
+  "orbit": "225deg 55deg 90m",
+  "spots": {
+    "arrival": "-28.0m 2.6m 4.0m",
+    "car-park": "-6.0m 2.6m -18.5m",
+    "truck-yard": "24.5m 2.6m 20.5m",
+    "hall-front": "-12.0m 2.6m 4.0m",
+    "hall-truck": "2.0m 2.6m 13.5m",
+    "mezzanine": "19.5m 6.2m 4.0m"
+  }
+}

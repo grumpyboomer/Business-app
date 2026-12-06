@@ -1,0 +1,12 @@
+{
+  "space": "khobar-office-floor",
+  "src": "./models/khobar-office-floor-dollhouse.glb",
+  "alt": "3D dollhouse of the office floor: the long open floor along the window wall with its two white columns, the four glass offices and the dune mural, the glass meeting room at the far end, the prayer room, store and washrooms, and the lift lobby",
+  "orbit": "-55deg 55deg 75m",
+  "spots": {
+    "forecourt": "-16.0m 0.0m 13.8m",
+    "entrance": "-11.4m 2.6m 1.0m",
+    "open-floor": "0.4m 2.6m 2.2m",
+    "meeting-room": "14.4m 2.6m 3.3m"
+  }
+}

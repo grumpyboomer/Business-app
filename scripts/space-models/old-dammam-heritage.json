@@ -1,0 +1,12 @@
+{
+  "space": "old-dammam-heritage",
+  "src": "./models/old-dammam-heritage-dollhouse.glb",
+  "alt": "3D dollhouse of the courtyard house: the open courtyard with the palm, the stone well and the shaded corner, the 3-arch liwan on white columns, the two majlis rooms and the lane in front",
+  "orbit": "-120deg 45deg 30m",
+  "spots": {
+    "lane": "-8.7m 2.3m 2.3m",
+    "majlis": "-3.3m 2.6m -2.8m",
+    "courtyard": "0.8m 2.5m 1.7m",
+    "family-majlis": "8.2m 2.6m -0.9m"
+  }
+}

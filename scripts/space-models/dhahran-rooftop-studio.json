@@ -1,0 +1,12 @@
+{
+  "space": "dhahran-rooftop-studio",
+  "src": "./models/dhahran-rooftop-studio-dollhouse.glb",
+  "alt": "3D dollhouse of the rooftop studio: the glass photo studio with its white cyc, the lift core and service pod, the timber pergola lounge, and planters and string lights on the open deck",
+  "orbit": "25deg 55deg 30m",
+  "spots": {
+    "arrival": "-2.7m 2.6m -1.65m",
+    "deck": "-1.2m 2.6m 3.05m",
+    "studio": "4.0m 2.6m -2.75m",
+    "lounge": "5.0m 3.1m 3.75m"
+  }
+}

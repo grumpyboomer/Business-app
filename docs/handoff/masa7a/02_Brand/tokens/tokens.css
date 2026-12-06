@@ -1,0 +1,45 @@
+/* Masa7a brand identity v1 (Fresh Signal) design tokens. English/LTR; Arabic to follow. */
+:root {
+  /* gradients (reference set #3, #11, #4) */
+  --sr-gradient-hero:   linear-gradient(120deg, #03F2AA, #1A8DF9); /* Mint Signal */
+  --sr-gradient-action: linear-gradient(100deg, #953EFD, #3E1DFE); /* Electric Violet */
+  --sr-gradient-accent: linear-gradient(100deg, #C4FB8D, #1FE091); /* Lime Pulse */
+
+  /* neutrals, light */
+  --sr-cloud: #F5F7FC;
+  --sr-white: #FFFFFF;
+  --sr-ink:   #0B1240;
+  --sr-slate: #5A6488;
+  --sr-line:  #E3E7F2;
+  --sr-tint-mint:   #E3FBF3;
+  --sr-tint-violet: #EFE8FF;
+  --sr-tint-lime:   #F1FDE4;
+
+  /* dark mode */
+  --sr-dark-bg:      #0B1240;
+  --sr-dark-surface: #141C52;
+  --sr-dark-text:    #F5F7FC;
+  --sr-dark-slate:   #A9B2D6;
+  --sr-dark-line:    #262F6B;
+
+  /* type */
+  --sr-font-head: "Lexend", sans-serif;  /* 600, 700 */
+  --sr-font-body: "Inter", sans-serif;   /* 400, 500, 600 */
+  --sr-text-display: 700 64px/66px var(--sr-font-head);
+  --sr-text-h1:      700 44px/50px var(--sr-font-head);
+  --sr-text-h2:      700 32px/38px var(--sr-font-head);
+  --sr-text-h3:      600 22px/28px var(--sr-font-head);
+  --sr-text-body-lg: 400 18px/28px var(--sr-font-body);
+  --sr-text-body:    400 16px/25px var(--sr-font-body);
+  --sr-text-small:   500 14px/20px var(--sr-font-body);
+  --sr-text-label:   600 12px/16px var(--sr-font-body); /* uppercase, +0.1em */
+
+  /* spacing (8-point) */
+  --sr-space-1: 4px;  --sr-space-2: 8px;  --sr-space-3: 16px; --sr-space-4: 24px;
+  --sr-space-5: 32px; --sr-space-6: 48px; --sr-space-7: 80px;
+
+  /* shape */
+  --sr-radius-sm: 8px; --sr-radius-md: 12px; --sr-radius-lg: 16px; --sr-radius-xl: 24px; --sr-radius-pill: 999px;
+  --sr-shadow-1: 0 1px 2px rgb(11 18 64 / .06), 0 4px 12px -4px rgb(11 18 64 / .10);
+  --sr-shadow-2: 0 2px 4px rgb(11 18 64 / .06), 0 18px 40px -14px rgb(11 18 64 / .22);
+}

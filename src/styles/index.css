@@ -1,0 +1,224 @@
+/* Masa7a global styles (brand v2, Aurora; decided 3 Dec 2026).
+   tokens.css is copied unchanged from the brand kit (All Project/02 Brand/Masa7a Brand Kit/tokens):
+   the single source of truth for brand colours, gradients, type and shape. Do not edit its values.
+   Tailwind colour names below are mapped onto those tokens, so `bg-cloud`, `text-ink`,
+   `text-slate`, `border-line` and so on follow the theme automatically. */
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./motion.css";
+
+/* Lexend (headings, numbers) and DM Sans (body), bundled locally so the demo works offline.
+   Files and SIL OFL licences from the brand kit's assets/fonts. */
+@font-face {
+  font-family: "Lexend";
+  src: url("../assets/fonts/Lexend-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/Inter-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* `dark:` follows a data-theme="dark" switch on <html>, not the OS setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Theme layer. Values are tokens.css variables. The v2 contrast rule:
+     accent = Deep Mint on light (mint-coloured text, labels, links, progress), Mint on dark.
+     Deep Ink text on Mint and Aurora fills (buttons, AI tag), in both themes.
+   deep, paper and on-accent stay the same in both themes:
+     deep      = Deep Ink surfaces that stay dark (photo slider, placeholders, chat header)
+     paper     = light text on those surfaces
+     on-accent = white text on dark photos and Deep Ink surfaces (never on Aurora or Mint) */
+:root {
+  --c-cloud: var(--sr-cloud);
+  --c-white: var(--sr-white);
+  --c-ink: var(--sr-ink);
+  --c-slate: var(--sr-slate);
+  --c-line: var(--sr-line);
+  --c-accent: var(--sr-deep-mint); /* label green: bold labels and big numbers only; never violet text */
+  --c-focus: var(--sr-deep-mint);
+  --c-mint-tint: var(--sr-tint-mint);
+  --c-accent-tint: var(--sr-tint-mint);
+  /* Main button (colour guide): Ink with Mint text on light, Mint with Ink text on dark. */
+  --c-btn-bg: var(--sr-ink);
+  --c-btn-fg: var(--sr-mint);
+  --c-sky-tint: color-mix(in srgb, var(--sr-lime) 35%, var(--sr-white));
+  --c-page-bg: var(--sr-cloud);
+  /* Error and destructive (UI-3, 6 Dec). text-danger is 5.2:1 on white. Never Aurora. */
+  --c-danger: #C8343F;
+  --c-danger-tint: #FDE4E6;
+  /* Waiting (amber) status tint; the text on it stays ink. */
+  --c-amber: #F5A524;
+  --c-wait-tint: #FFF1D6;
+  /* The disabled primary: a solid neutral surface with slate text. */
+  --c-off: color-mix(in srgb, var(--sr-ink) 8%, var(--sr-white));
+}
+[data-theme="dark"] {
+  --c-cloud: var(--sr-dark-bg);
+  --c-white: var(--sr-dark-surface);
+  --c-ink: var(--sr-dark-text);
+  --c-slate: var(--sr-dark-slate);
+  --c-line: var(--sr-dark-line);
+  --c-accent: var(--sr-mint);
+  --c-focus: var(--sr-mint);
+  --c-mint-tint: color-mix(in srgb, var(--sr-mint) 16%, var(--sr-dark-surface));
+  --c-accent-tint: color-mix(in srgb, var(--sr-mint) 16%, var(--sr-dark-surface));
+  --c-btn-bg: var(--sr-mint);
+  --c-btn-fg: var(--sr-ink);
+  --c-sky-tint: color-mix(in srgb, var(--sr-lime) 16%, var(--sr-dark-surface));
+  --c-page-bg: var(--sr-bg-mint-glow);
+  /* 6.7:1 on the dark surface. */
+  --c-danger: #FF8A8A;
+  --c-danger-tint: color-mix(in srgb, #FF8A8A 18%, var(--sr-dark-surface));
+  --c-wait-tint: color-mix(in srgb, var(--c-amber) 26%, var(--sr-dark-surface));
+  --c-off: color-mix(in srgb, var(--sr-cloud) 12%, var(--sr-dark-surface));
+}
+
+@theme inline {
+  --color-cloud: var(--c-cloud);
+  --color-white: var(--c-white);
+  --color-ink: var(--c-ink);
+  --color-slate: var(--c-slate);
+  --color-line: var(--c-line);
+  --color-accent: var(--c-accent);
+  --color-focus: var(--c-focus);
+  --color-mint-tint: var(--c-mint-tint);
+  --color-accent-tint: var(--c-accent-tint);
+  --color-sky-tint: var(--c-sky-tint);
+  /* text-danger, bg-danger-tint, border-danger, bg-wait-tint (UI-3). */
+  --color-danger: var(--c-danger);
+  --color-danger-tint: var(--c-danger-tint);
+  --color-wait-tint: var(--c-wait-tint);
+  /* On Deep Ink surfaces (photo slides), in both themes: Mint for ticks and progress. */
+  --color-mint: var(--sr-mint);
+  --color-light-mint: var(--sr-light-mint);
+  --color-deep: var(--sr-ink);
+  --color-paper: var(--sr-cloud);
+  --color-on-accent: #FFFFFF;
+
+  --font-display: var(--sr-font-head);
+  --font-body: var(--sr-font-body);
+
+  --radius-card: var(--sr-radius-lg);
+  --radius-chip: var(--sr-radius-md);
+
+  --shadow-1: var(--sr-shadow-1);
+  --shadow-2: var(--sr-shadow-2);
+}
+
+/* Type floors (UI-3, P1-8): rem sizes, so they grow with the Dynamic Type opt-in later.
+   text-footnote = 13 px, text-caption = 12 px. Nothing in the kit goes below 12 px. */
+@theme {
+  --text-footnote: 0.8125rem;
+  --text-footnote--line-height: 1.125rem;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+}
+
+@layer base {
+  html { background: var(--c-page-bg); background-attachment: fixed; min-height: 100%; }
+  body {
+    @apply text-ink font-body antialiased;
+    background: transparent;
+    font: var(--sr-text-body);
+  }
+  h1, h2, h3 { @apply font-display text-ink; }
+  h1 { font: var(--sr-text-h1); letter-spacing: -0.02em; }
+  h2 { font: var(--sr-text-h2); }
+  h3 { font: var(--sr-text-h3); }
+}
+
+/* Brand components as Tailwind v4 utilities (brandbook p. 42 and 44). */
+/* Card: white, 16px corners, 1px line border, level-1 shadow. */
+@utility card { @apply bg-white border border-line rounded-card shadow-1; }
+@utility card-dark { @apply bg-deep text-paper rounded-card; }
+/* Label: DM Sans 600, 13px caps, +10% tracking. */
+@utility label { @apply font-body font-semibold uppercase text-[13px] leading-4 tracking-[0.1em] text-slate; }
+@utility caption { @apply text-[15px] leading-5 font-medium text-slate; }
+/* Visible Deep Mint (Mint on dark) focus ring on every interactive element (brandbook p. 57). */
+@utility focus-ring { @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus; }
+/* Buttons (UI-3, 6 Dec). One disabled rule for every variant: `disabled` and
+   aria-disabled="true" look and behave the same, with no hover lift (Button.tsx also drops the
+   press scale). The disabled primary loses its gradient and becomes a solid neutral surface with
+   slate text, so it never looks tappable; the other variants fade to 45%. The attribute selectors
+   outrank a caller's own `opacity-50`, so old call sites get the same look. */
+/* Main action: the Aurora gradient with Deep Ink text, as a pill. At most ONE per screen.
+   On dark it carries the mint glow (the futuristic accent). */
+@utility btn-primary {
+  @apply focus-ring inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition;
+  background-color: var(--c-btn-bg); color: var(--c-btn-fg);
+  box-shadow: 0 6px 20px -8px rgb(11 18 64 / .45);
+  [data-theme="dark"] & { box-shadow: var(--sr-glow-mint); }
+  @media (hover: hover) {
+    &:hover:not(:disabled, [aria-disabled="true"]) { filter: brightness(1.05); translate: 0 -1px; }
+  }
+  &:is(:disabled, [aria-disabled="true"]) {
+    background-image: none; background-color: var(--c-off); color: var(--c-slate);
+    box-shadow: none; filter: none; translate: none; opacity: 1; cursor: not-allowed;
+  }
+}
+@utility btn-secondary {
+  @apply focus-ring inline-flex items-center justify-center gap-2 rounded-full border-2 border-line px-6 py-3 font-semibold text-ink transition;
+  @media (hover: hover) { &:hover:not(:disabled, [aria-disabled="true"]) { background-color: color-mix(in srgb, var(--c-ink) 5%, transparent); } }
+  &:is(:disabled, [aria-disabled="true"]) { opacity: .45; cursor: not-allowed; }
+}
+@utility btn-ghost {
+  @apply focus-ring inline-flex items-center gap-2 rounded-full px-3 py-2 font-medium text-ink transition;
+  @media (hover: hover) { &:hover:not(:disabled, [aria-disabled="true"]) { background-color: color-mix(in srgb, var(--c-ink) 5%, transparent); } }
+  &:is(:disabled, [aria-disabled="true"]) { opacity: .45; cursor: not-allowed; }
+}
+/* Solid Deep Ink with Cloud text: the main button where the background is itself Aurora. */
+@utility btn-ink {
+  @apply focus-ring inline-flex items-center justify-center gap-2 rounded-full bg-deep px-6 py-3 font-semibold text-paper transition;
+  &:is(:disabled, [aria-disabled="true"]) { opacity: .45; cursor: not-allowed; }
+}
+/* Text link as a button: 44 px tall hit area, accent text ("Change", "See all"). */
+@utility btn-link {
+  @apply focus-ring inline-flex min-h-11 items-center justify-center gap-1 rounded-[10px] px-2 font-semibold text-accent underline-offset-4 transition;
+  @media (hover: hover) { &:hover:not(:disabled, [aria-disabled="true"]) { text-decoration-line: underline; } }
+  &:is(:disabled, [aria-disabled="true"]) { opacity: .45; cursor: not-allowed; }
+}
+/* Destructive (Sign out, Cancel booking): danger text on the line outline. Never the primary. */
+@utility btn-danger {
+  @apply focus-ring inline-flex items-center justify-center gap-2 rounded-full border border-line px-6 py-3 font-semibold text-danger transition;
+  @media (hover: hover) { &:hover:not(:disabled, [aria-disabled="true"]) { background-color: var(--c-danger-tint); } }
+  &:is(:disabled, [aria-disabled="true"]) { opacity: .45; cursor: not-allowed; }
+}
+/* Chips and tags: pill, tint background, Deep Ink label text. Floor 12 px (badge, ai-tag); label 13 px. */
+@utility badge { @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-[12px] leading-4 font-semibold uppercase tracking-[0.06em]; }
+@utility badge-vetted { @apply badge bg-mint-tint text-ink; }
+@utility badge-permit { @apply badge bg-sky-tint text-ink; }
+/* AI tag: Aurora pill with Deep Ink "AI" text, on every AI feature (brand v2). */
+@utility ai-tag {
+  @apply inline-flex items-center rounded-[8px] px-2 py-0.5 text-[12px] leading-4 font-bold tracking-[0.04em] text-deep;
+  background-color: var(--sr-lime);
+}
+@utility input { @apply w-full rounded-chip border border-line bg-white px-4 py-3 text-ink placeholder:text-slate focus:outline-none focus:ring-2 focus:ring-focus; }
+/* Short Aurora bar on top of a card ("gradient lines"). */
+@utility card-stripe { border-top: 6px solid transparent; border-image: var(--sr-gradient-aurora) 1; }
+/* Gradient text: Aurora Deep on light, bright Aurora on dark. Headline highlights only. */
+@utility text-aurora {
+  background-image: var(--sr-gradient-aurora-deep);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  [data-theme="dark"] & { background-image: linear-gradient(110deg, var(--sr-mint), var(--sr-lime)); }
+}
+
+/* Loading splash (components/Splash.tsx): brand v2 version of the handoff's 06_Motion loader. */
+.splash { background: var(--sr-bg-mint-glow); transition: opacity 400ms ease; cursor: pointer; }
+.splash-out { opacity: 0; pointer-events: none; }
+.splash-comet { stroke-dasharray: 34 66; animation: splash-chase 1.4s linear infinite; }
+@keyframes splash-chase { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
+.splash-dot { transform-origin: 78px 22px; animation: splash-pulse 1.4s ease-in-out infinite; }
+@keyframes splash-pulse { 0%, 60%, 100% { transform: scale(1); } 80% { transform: scale(1.3); } }
+.splash-ring { fill: none; transform-origin: 78px 22px; animation: splash-ripple 1.4s ease-out infinite; }
+@keyframes splash-ripple { 0%, 70% { transform: scale(1); opacity: 0; } 72% { opacity: .7; } 100% { transform: scale(3.6); opacity: 0; } }
+.splash-dots::after { content: ''; display: inline-block; width: 1.2em; text-align: left; animation: splash-dots 1s steps(4) infinite; }
+@keyframes splash-dots { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
+@media (prefers-reduced-motion: reduce) {
+  .splash-comet, .splash-dot, .splash-ring, .splash-dots::after { animation: none; }
+}

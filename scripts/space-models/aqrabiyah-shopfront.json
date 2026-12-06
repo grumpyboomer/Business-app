@@ -1,0 +1,11 @@
+{
+  "space": "aqrabiyah-shopfront",
+  "src": "./models/aqrabiyah-shopfront-dollhouse.glb",
+  "alt": "3D dollhouse of the upper floor: the brick wall and stone counter, the lounge, the stair railing and the tall windows on two streets",
+  "orbit": "-40deg 58deg 27m",
+  "spots": {
+    "street-corner": "-8.3m -1.4m 6.0m",
+    "upper-floor": "-2.1m 2.6m -0.8m",
+    "by-the-stairs": "2.0m 2.6m 1.0m"
+  }
+}

@@ -1,0 +1,6 @@
+/* Chat inbox (CH-B): the pinned Masa7a assistant card has a 2 px Aurora border (the gradient fills
+   the outer box, the inner box is the card) and a soft lift. */
+.ai-pinned {
+  background: var(--sr-gradient-aurora);
+  box-shadow: var(--shadow-2);
+}

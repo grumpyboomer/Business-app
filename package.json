@@ -1,0 +1,49 @@
+{
+  "name": "space-revival-prototype",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Clickable alpha prototype of Space Revival (BUS 200, Team T4): find, fix and fill idle spaces in the Eastern Province.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc -b --noEmit",
+    "test": "vitest run",
+    "screenshots": "node scripts/screenshots.mjs",
+    "rehearse": "node scripts/rehearse.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@google/model-viewer": "^4.4.0",
+    "@ncdai/react-wheel-picker": "^1.2.3",
+    "@number-flow/react": "^0.6.2",
+    "canvas-confetti": "^1.9.4",
+    "ics": "^3.12.1",
+    "ios-haptics": "^3.3.0",
+    "lean-qr": "^2.7.4",
+    "maplibre-gl": "6.21.0",
+    "motion": "^14.14.0",
+    "pannellum": "2.5.7",
+    "react": "^19.3.1",
+    "react-compare-slider": "^4.0.0",
+    "react-dom": "^19.3.1",
+    "react-modal-sheet": "^5.7.1",
+    "react-router-dom": "^7.18.7",
+    "sonner": "^2.0.8",
+    "three": "^0.183.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "playwright": "^1.65.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  }
+}

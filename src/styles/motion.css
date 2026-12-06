@@ -1,0 +1,257 @@
+/* Motion tokens, glass and the iPhone shell (agents/B-motion-leaders.md §4, F-ios-web-patterns.md).
+   Shared by every track; owned by the shell. Animate only transform and opacity, never
+   `transition: all`. Springs live in src/lib/motion.ts. */
+
+:root {
+  /* Durations */
+  --dur-instant: 0ms;
+  --dur-micro: 120ms;
+  --dur-fast: 180ms;
+  --dur-base: 260ms;
+  --dur-sheet: 500ms;
+  --dur-celebrate: 1200ms;
+  /* Easing */
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Safe areas. On the phone these are the real insets (needs viewport-fit=cover).
+     In the laptop frame (html[data-frame]) the shell fakes an iPhone 12: 47 px top, 34 px bottom. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  /* In iPhone Safari (not the Home Screen app) the shell fills the whole screen, also behind
+     Safari's bottom bar (4 Dec: no white strip under the tab bar). The part of the screen that
+     bar covers, 100lvh - 100dvh, counts as bottom inset, so the tab bar and every bottom bar
+     sit just above it. It is 0 wherever there are no browser bars. */
+  --browser-bar: max(0px, calc(100lvh - 100dvh));
+  --safe-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--browser-bar));
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  /* Shell metrics */
+  --nav-h: 44px;
+  /* The tab bar is docked to the bottom edge (iOS standard, 5 Dec): a 54 px row of tabs, then its
+     own surface continues under the home indicator (and Safari's bar), so nothing shows beneath it. */
+  --tabbar-h: 54px;
+  /* Kept for old callers: the docked bar has no gap. */
+  --tabbar-gap: 0px;
+  /* The whole bar, safe area included: the strip of screen it takes from the bottom. */
+  --tabbar-space: calc(var(--tabbar-h) + var(--safe-bottom));
+
+  /* Glass (Liquid Glass approximation: blur + saturate + specular highlight + hairline). */
+  --glass-bg: rgb(255 255 255 / 0.62);
+  --glass-border: rgb(255 255 255 / 0.55);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.6);
+  --glass-shadow: 0 8px 32px -12px rgb(11 18 64 / 0.28);
+}
+[data-theme="dark"] {
+  --glass-bg: rgb(22 31 92 / 0.58);
+  --glass-border: rgb(255 255 255 / 0.12);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.12);
+  --glass-shadow: 0 8px 32px -12px rgb(0 0 0 / 0.6);
+}
+html[data-frame] {
+  --safe-top: 47px;
+  --safe-bottom: 34px;
+  --safe-left: 0px;
+  --safe-right: 0px;
+}
+
+/* Reduced motion (OS setting or the /demo switch, which sets data-reduce-motion on <html>):
+   slides, flings and morphs become 150–200 ms fades. Motion components follow <MotionConfig>. */
+html[data-reduce-motion] {
+  --dur-base: 180ms;
+  --dur-sheet: 200ms;
+  --dur-celebrate: 200ms;
+}
+html[data-reduce-motion] *,
+html[data-reduce-motion] *::before,
+html[data-reduce-motion] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+}
+
+/* Glass surfaces: at most two on screen (tab bar + nav bar). */
+@utility glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 0.5px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+@utility glass-flat {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* Press feedback for plain CSS elements (Motion components use whileTap instead). */
+@utility pressable {
+  transition-property: transform, opacity;
+  transition-duration: var(--dur-micro);
+  transition-timing-function: var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  &:active { transform: scale(0.97); }
+}
+
+/* ---------------------------------------------------------------------------------------
+   App shell. The body never scrolls: only each page's own scroller does (avoids the iOS
+   body-scroll-lock bugs). html.app is set by main.tsx when the app (not the frame host) runs.
+   --------------------------------------------------------------------------------------- */
+html.app,
+html.app body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+html.app body {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+html.app button,
+html.app a,
+html.app [role="button"] {
+  touch-action: manipulation;
+}
+html.app img {
+  -webkit-touch-callout: none;
+}
+/* Sideways scrollers (photo carousels, chip rows) never move up and down: a vertical swipe
+   that starts on one scrolls the page instead (4 Dec). */
+html.app .overflow-x-auto {
+  overflow-y: hidden;
+}
+
+.app-shell {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  /* The large viewport: the page shows behind Safari's bars instead of a blank strip. */
+  height: 100lvh;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--c-page-bg);
+  background-color: var(--c-cloud);
+}
+.app-stack {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+/* One routed screen. Opaque, so pages sliding over each other never show through. */
+.app-page {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  background: var(--c-page-bg);
+  background-color: var(--c-cloud);
+  /* Phones never show a scrollbar; hide the desktop one inside the laptop frame too. */
+  scrollbar-width: none;
+}
+.app-page::-webkit-scrollbar { display: none; }
+/* How far a screen stops above the screen's bottom edge: 0, or the docked tab bar's height. */
+.app-page {
+  --page-bottom: 0px;
+}
+/* While the tab bar shows, a screen that has it ends at the bar's top edge, so no content, map
+   or sticky bar ever sits under or beside it. Inside that screen the bottom safe area is 0: the
+   bar already covers the home indicator, so sticky bars need no extra inset. */
+.app-shell[data-tabbar="true"] .app-page[data-tabbar="true"] {
+  bottom: var(--tabbar-space);
+  --page-bottom: var(--tabbar-space);
+  --safe-bottom: 0px;
+}
+.app-page-body {
+  min-height: calc(100% - var(--nav-h) - var(--safe-top));
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+.app-page[data-navbar="false"] .app-page-body {
+  min-height: 100%;
+}
+/* The shadow on the edge of a page that slides over another (iOS push). */
+.app-page-edge {
+  box-shadow: -12px 0 32px -16px rgb(11 18 64 / 0.35);
+}
+
+/* Large title (iOS): big Lexend title at the top of a scroll view. */
+.large-title {
+  font: 700 34px/40px var(--sr-font-head);
+  letter-spacing: -0.02em;
+}
+
+/* Rotate-back overlay for phones held sideways (the 360° viewer may opt out). */
+.rotate-hint { display: none; }
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  html.app:not([data-allow-landscape]) .rotate-hint { display: grid; }
+}
+
+/* Laptop frame host (components/shell/PhoneFrame.tsx). */
+html.frame-host,
+html.frame-host body {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* AI orb (components/ai/AiOrb.tsx): glows and breathes only while working, max 4.5 s. */
+@property --orb-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.ai-orb {
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: conic-gradient(from var(--orb-angle), var(--sr-mint), var(--sr-cyan), var(--sr-light-mint), var(--sr-mint));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35);
+}
+.ai-orb-working {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35), 0 0 18px 2px rgb(3 242 170 / 0.45);
+  animation: orb-spin 1.5s linear 3, orb-breathe 1.5s var(--ease-in-out) 3;
+}
+@keyframes orb-spin { to { --orb-angle: 360deg; } }
+@keyframes orb-breathe { 50% { transform: scale(1.08); filter: blur(0.5px) brightness(1.08); } }
+
+/* Theme switch (components/ThemeToggle.tsx): the new theme grows as a circle from the button.
+   The default cross-fade of a view transition is turned off so only the circle shows. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+/* Fallback where there are no view transitions: colours fade for a moment. */
+html.theme-fading,
+html.theme-fading * {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, fill 0.35s ease !important;
+}
+
+/* Skeleton (components/ui/Skeleton.tsx, UI-11): a neutral block with a light sweep that moves by
+   transform only. Static under Reduce motion (OS setting or html[data-reduce-motion]). */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: color-mix(in srgb, var(--c-ink) 8%, transparent);
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.6), transparent);
+  animation: skeleton-sweep 1.4s var(--ease-in-out) infinite;
+}
+[data-theme="dark"] .skeleton::after {
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.09), transparent);
+}
+@keyframes skeleton-sweep {
+  to { transform: translateX(100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after { animation: none; opacity: 0; }
+}
+html[data-reduce-motion] .skeleton::after { animation: none; opacity: 0; }

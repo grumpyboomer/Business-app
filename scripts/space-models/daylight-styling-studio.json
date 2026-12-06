@@ -1,0 +1,12 @@
+{
+  "space": "daylight-styling-studio",
+  "src": "./models/daylight-styling-studio-dollhouse.glb",
+  "alt": "3D dollhouse of the daylit styling studio: the red paper backdrop and wardrobe rail on the left wall, the white cyc corner, the cream lounge set in the curtained corner, the styling corner with the arched mirror and the forecourt parking",
+  "orbit": "-60deg 55deg 30m",
+  "spots": {
+    "outside": "-7.5m 2.6m -2.2m",
+    "lounge": "0.5m 2.6m 0.5m",
+    "floor": "3.5m 2.6m -2.5m",
+    "styling": "5.3m 2.6m 0.8m"
+  }
+}

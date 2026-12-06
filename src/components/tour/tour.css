@@ -1,0 +1,177 @@
+/* 360° tour (tour360 track). The tour screen is always photo-dark: Deep Ink scrims with Cloud text,
+   Mint only as text or strokes on dark, Aurora only on the AI tag and the one main button.
+   Colours only through tokens. Motion: transform and opacity only; loops stop under Reduce motion
+   (html[data-reduce-motion], styles/motion.css). */
+
+.tour-scrim {
+  background: color-mix(in srgb, var(--sr-ink) 72%, transparent);
+  color: var(--sr-cloud);
+}
+.tour-scrim-soft {
+  background: color-mix(in srgb, var(--sr-ink) 52%, transparent);
+  color: var(--sr-cloud);
+}
+.tour-shade-top {
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--sr-ink) 70%, transparent), transparent);
+}
+.tour-shade-bottom {
+  background: linear-gradient(to top, color-mix(in srgb, var(--sr-ink) 78%, transparent), transparent);
+}
+
+/* Pannellum: our container is dark, not its grey checkerboard. */
+.tour-viewer.pnlm-container,
+.tour-viewer .pnlm-container {
+  background: var(--sr-ink);
+}
+.tour-viewer .pnlm-load-box {
+  background: color-mix(in srgb, var(--sr-ink) 80%, transparent);
+  border-radius: 16px;
+  font-family: var(--sr-font-body);
+  font-size: 15px;
+}
+
+/* ---- Hotspots ---------------------------------------------------------------------------- */
+.tour-hs-base {
+  /* Pannellum centres the base on the point; keep it as large as its button. */
+  width: auto !important;
+  height: auto !important;
+}
+.tour-hs .tour-hs-btn {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sr-cloud);
+  cursor: pointer;
+  font-family: var(--sr-font-body);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 160ms var(--ease-out, ease-out);
+}
+.tour-hs .tour-hs-btn:active {
+  transform: scale(0.94);
+}
+.tour-hs-label {
+  box-sizing: border-box;
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  background: color-mix(in srgb, var(--sr-ink) 72%, transparent);
+  color: var(--sr-cloud);
+}
+
+/* Scene link: an upright ring with the spot's number (as on the map), plus a soft pulse. */
+.tour-hs-ring {
+  box-sizing: border-box;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  border: 2.5px solid var(--sr-cloud);
+  background: color-mix(in srgb, var(--sr-ink) 40%, transparent);
+  color: var(--sr-cloud);
+  box-shadow: 0 6px 20px -6px color-mix(in srgb, var(--sr-ink) 80%, transparent);
+}
+.tour-hs-num {
+  font-family: var(--sr-font-head);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.tour-hs-ring::after {
+  content: '';
+  position: absolute;
+  inset: -2.5px;
+  border-radius: inherit;
+  border: 2px solid var(--sr-mint);
+  opacity: 0;
+  animation: tour-pulse 2.4s var(--ease-out, ease-out) infinite;
+}
+@keyframes tour-pulse {
+  0% { transform: scale(1); opacity: 0.9; }
+  70%, 100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* Info: a white dot with an "i". AI: the Aurora AI tag in a ring. */
+.tour-hs-dot {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--sr-cloud);
+  color: var(--sr-ink);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--sr-cloud) 28%, transparent), 0 6px 18px -6px color-mix(in srgb, var(--sr-ink) 80%, transparent);
+}
+.tour-hs-dot-ai {
+  width: auto;
+  height: 36px;
+  padding: 0 6px;
+  background: color-mix(in srgb, var(--sr-ink) 72%, transparent);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--sr-mint) 30%, transparent);
+}
+
+/* ---- Mini-map ---------------------------------------------------------------------------- */
+.tour-map-dot-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tour-dot 1.8s var(--ease-out, ease-out) infinite;
+}
+@keyframes tour-dot {
+  0% { transform: scale(1); opacity: 0.7; }
+  80%, 100% { transform: scale(2.6); opacity: 0; }
+}
+.tour-map-cone {
+  transform-box: view-box;
+}
+
+/* ---- Guided tour progress ------------------------------------------------------------------ */
+.tour-progress-fill {
+  transform-origin: left center;
+  background: var(--sr-mint);
+}
+
+/* 3D dollhouse pins (4 Dec): the same numbered ring as the 360° links and the map, so names never
+   overlap. 44 pt touch target. */
+.tour-3d-pin {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 999px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 200ms ease-out, transform 160ms ease-out;
+}
+.tour-3d-pin:active {
+  transform: scale(0.92);
+}
+.tour-3d-ring {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 2.5px solid var(--sr-cloud);
+  background: color-mix(in srgb, var(--sr-ink) 72%, transparent);
+  color: var(--sr-cloud);
+  box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--sr-ink) 80%, transparent);
+}
+.tour-3d-ring .tour-hs-num {
+  font-size: 17px;
+}

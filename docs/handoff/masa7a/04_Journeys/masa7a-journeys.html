@@ -1,0 +1,365 @@
+<meta charset="utf-8">
+<title>Masa7a Journeys</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: track switch → step rail → phone screen beside a details panel; then the comparison, the waiver and open questions. Fresh Signal brand, light-first. */
+:root {
+  --bg: #F5F7FC; --surface: #FFFFFF; --ink: #0B1240; --slate: #5A6488; --line: #E3E7F2;
+  --mint: #E3FBF3; --vtint: #EFE8FF; --lime: #F1FDE4; --warn: #FFF4D6; --warn-ink: #8A5A00; --stop: #FFE9EF; --stop-ink: #C21D4A; --ok-ink: #0E7A4E;
+  --g-hero: linear-gradient(120deg, #03F2AA, #1A8DF9); --g-action: linear-gradient(100deg, #953EFD, #3E1DFE); --g-accent: linear-gradient(100deg, #C4FB8D, #1FE091);
+  --focus: #953EFD;
+  --head: "Lexend", "Segoe UI", sans-serif; --body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0B1240; --surface: #141C52; --ink: #F5F7FC; --slate: #A9B2D6; --line: #262F6B; --mint: #0F2E4A; --vtint: #231A5E; --lime: #17324A;
+  --warn: #3A2E12; --warn-ink: #F5C66B; --stop: #3A1630; --stop-ink: #FF8FAE; --ok-ink: #6FE6AE; --focus: #B49BFF; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #0B1240; --surface: #141C52; --ink: #F5F7FC; --slate: #A9B2D6; --line: #262F6B; --mint: #0F2E4A; --vtint: #231A5E; --lime: #17324A;
+  --warn: #3A2E12; --warn-ink: #F5C66B; --stop: #3A1630; --stop-ink: #FF8FAE; --ok-ink: #6FE6AE; --focus: #B49BFF; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font: 400 15.5px/1.55 var(--body); margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 72px }
+main { max-width: 1200px; margin: 0 auto; display: grid; gap: 26px }
+h1, h2, h3, h4 { margin: 0; font-family: var(--head); letter-spacing: -.015em; text-wrap: balance }
+h1 { font-size: clamp(30px, 5vw, 50px); line-height: 1.05 }
+h2 { font-size: clamp(22px, 3vw, 28px); line-height: 1.2 }
+h3 { font-size: 17px; line-height: 1.3 }
+p { margin: 0; max-width: 72ch }
+.muted { color: var(--slate) }
+.eyebrow { font: 600 12px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--slate) }
+.gt { background: var(--g-action); -webkit-background-clip: text; background-clip: text; color: transparent }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: clamp(16px, 3vw, 28px); display: grid; gap: 16px; min-width: 0 }
+.intro { display: grid; gap: 12px }
+.glossary { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13.5px }
+.glossary span { background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 6px 12px }
+
+/* track switch */
+.tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px }
+.track { text-align: left; font: inherit; color: inherit; background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px; padding: 16px 18px; cursor: pointer; display: grid; gap: 6px }
+.track[aria-pressed="true"] { border-color: transparent; box-shadow: 0 0 0 2px #953EFD inset, 0 10px 26px -14px #3E1DFE }
+.track b { font: 700 19px/1.2 var(--head) }
+.track small { color: var(--slate); font-size: 13.5px }
+.track .k { font: 700 11px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; padding: 5px 8px; border-radius: 6px; justify-self: start }
+
+/* rail */
+.rail-wrap { overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px }
+.rail { display: flex; gap: 6px; min-width: max-content }
+.phase { display: grid; gap: 6px }
+.phase-name { font: 600 11px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--slate); padding-left: 4px }
+.phase-steps { display: flex; gap: 6px; padding-right: 12px; border-right: 1px dashed var(--line) }
+.phase:last-child .phase-steps { border-right: 0 }
+.dot { font: 600 13px/1.2 var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; cursor: pointer; white-space: nowrap; display: flex; gap: 8px; align-items: center }
+.dot i { font-style: normal; font: 700 11px/1 var(--head); width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--slate) }
+.dot.done i { background: var(--mint); color: var(--ok-ink) }
+.dot[aria-current="step"] { border-color: transparent; background: var(--g-action); color: #fff }
+.dot[aria-current="step"] i { background: rgb(255 255 255 / .2); color: #fff }
+.dot.fork { border-style: dashed }
+
+/* stage */
+.stage { display: grid; grid-template-columns: minmax(280px, 360px) 1fr; gap: 26px; align-items: start }
+@media (max-width: 820px) { .stage { grid-template-columns: 1fr } .phone { margin: 0 auto } }
+.phone { width: 100%; max-width: 340px; aspect-ratio: 9 / 18.6; border-radius: 40px; border: 9px solid #0B1240; background: #F5F7FC; color: #0B1240; position: relative; overflow: hidden; box-shadow: 0 24px 50px -24px rgb(11 18 64 / .5); container-type: inline-size }
+.phone .notch { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); width: 34%; height: 20px; border-radius: 99px; background: #0B1240; z-index: 3 }
+.screen { position: absolute; inset: 0; padding: 44px 16px 16px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; font-size: 13px; line-height: 1.4 }
+.screen .orb { position: absolute; border-radius: 50%; filter: blur(40px); opacity: .45; pointer-events: none; z-index: 0 }
+.screen > :not(.orb) { position: relative; z-index: 1 }
+.s-top { display: flex; justify-content: space-between; align-items: center; font: 600 11px/1 var(--body); color: #5A6488 }
+.s-logo { display: inline-flex; align-items: center; gap: 6px; font: 700 13px/1 var(--head); color: #0B1240 }
+.s-logo { letter-spacing: -.035em } .s-logo i { width: 18px; height: 18px; border-radius: 5px; background: linear-gradient(135deg, #953EFD, #3E1DFE); display: grid; place-items: center }
+.s-h { font: 700 21px/1.12 var(--head); letter-spacing: -.02em }
+.s-sub { color: #5A6488; font-size: 12.5px }
+.s-card { background: #fff; border: 1px solid #E3E7F2; border-radius: 14px; padding: 10px 12px; display: grid; gap: 6px }
+.s-field { display: grid; gap: 2px }
+.s-field span { font: 600 10px/1.2 var(--body); letter-spacing: .06em; text-transform: uppercase; color: #5A6488 }
+.s-field b { font-weight: 600; font-size: 13px }
+.s-field b.v::after { content: " ✓"; color: #0E7A4E }
+.s-chips { display: flex; flex-wrap: wrap; gap: 5px }
+.s-chip { font: 600 10.5px/1 var(--body); padding: 6px 8px; border-radius: 99px; background: #E3FBF3; color: #0B1240 }
+.s-chip.v { background: #EFE8FF } .s-chip.l { background: #F1FDE4 } .s-chip.on { background: #0B1240; color: #fff }
+.s-note { border-radius: 12px; padding: 9px 11px; font-size: 12px; display: grid; gap: 2px }
+.s-note b { font: 700 10px/1.2 var(--body); letter-spacing: .08em; text-transform: uppercase }
+.s-note.ok { background: #F1FDE4 } .s-note.ok b { color: #0E7A4E }
+.s-note.warn { background: #FFF4D6 } .s-note.warn b { color: #8A5A00 }
+.s-note.stop { background: #FFE9EF } .s-note.stop b { color: #C21D4A }
+.s-note.info { background: #EFE8FF } .s-note.info b { color: #5B26FE }
+.s-check { display: grid; gap: 5px; font-size: 12px }
+.s-check div { display: grid; grid-template-columns: 16px 1fr; gap: 7px; align-items: start }
+.s-check div::before { content: "✓"; width: 16px; height: 16px; border-radius: 4px; background: #0B1240; color: #fff; font: 700 10px/16px var(--body); text-align: center; margin-top: 1px }
+.s-check div.o::before { content: ""; background: #fff; box-shadow: inset 0 0 0 1.5px #5A6488 }
+.s-img { height: 92px; border-radius: 12px; background: var(--g-hero); position: relative }
+.s-img span { position: absolute; left: 8px; top: 8px; font: 600 10px/1 var(--body); background: rgb(255 255 255 / .9); padding: 5px 7px; border-radius: 99px }
+.s-cta { margin-top: auto; display: grid; gap: 6px }
+.s-btn { border-radius: 99px; text-align: center; font: 600 13.5px/1 var(--body); padding: 13px; background: var(--g-action); color: #fff }
+.s-btn.alt { background: transparent; color: #0B1240; box-shadow: inset 0 0 0 1.5px #0B1240 }
+.s-bubble { padding: 8px 11px; border-radius: 13px; font-size: 12px; max-width: 88% }
+.s-bubble.me { align-self: flex-end; background: #fff; border: 1px solid #E3E7F2; border-bottom-right-radius: 4px }
+.s-bubble.ai { background: var(--g-action); color: #fff; border-bottom-left-radius: 4px }
+.s-ai { display: inline-block; font: 700 9px/1 var(--body); padding: 3px 5px; border-radius: 4px; background: var(--g-accent); color: #0B1240; margin-right: 4px; vertical-align: 1px }
+.s-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px }
+.s-row.t { font-weight: 700; border-top: 1px solid #E3E7F2; padding-top: 6px }
+.s-qr { width: 110px; height: 110px; margin: 4px auto; border-radius: 10px; background: conic-gradient(#0B1240 0 25%, #fff 0 50%, #0B1240 0 75%, #fff 0) 0 0 / 22px 22px; box-shadow: inset 0 0 0 8px #fff, 0 0 0 1px #E3E7F2 }
+.s-sign { height: 54px; border-radius: 12px; border: 1.5px dashed #953EFD; display: grid; place-items: center; font: italic 500 20px/1 "Segoe Script", cursive; color: #3E1DFE; background: #fff }
+
+.details { display: grid; gap: 16px; min-width: 0 }
+.details .head { display: grid; gap: 6px }
+.badge { justify-self: start; font: 700 11px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; padding: 6px 9px; border-radius: 6px; background: var(--vtint) }
+.dgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px }
+.dbox { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: grid; gap: 6px; align-content: start }
+.dbox ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14.5px }
+.dbox.why { background: var(--bg); border-color: transparent }
+.nav { display: flex; gap: 10px; flex-wrap: wrap; align-items: center }
+.btn { font: 600 14px/1 var(--body); border: 0; border-radius: 99px; padding: 12px 18px; cursor: pointer; color: var(--ink); background: var(--vtint) }
+.btn.p { background: var(--g-action); color: #fff }
+.btn[disabled] { opacity: .45; cursor: default }
+.count { font-size: 13px; color: var(--slate); margin-left: auto }
+
+/* compare, waiver */
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px }
+table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 14px }
+th, td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--line) }
+th { font: 600 11.5px/1.2 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--slate); background: var(--bg) }
+tr:last-child td { border-bottom: 0 }
+td:first-child { font-weight: 600 }
+.clauses { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; counter-reset: c }
+.clause { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: grid; gap: 4px; counter-increment: c }
+.clause h4::before { content: counter(c) ". "; color: var(--slate) }
+.clause p { font-size: 14px; color: var(--slate) }
+.who { display: flex; gap: 6px; flex-wrap: wrap }
+.who span { font: 700 10.5px/1 var(--body); letter-spacing: .06em; text-transform: uppercase; padding: 4px 7px; border-radius: 5px; background: var(--mint) }
+.warnbox { border-radius: 14px; padding: 14px 16px; background: var(--warn); color: var(--ink); font-size: 14.5px }
+.warnbox b { color: var(--warn-ink) }
+ol.open { margin: 0; padding-left: 20px; display: grid; gap: 6px }
+@media (prefers-reduced-motion: no-preference) { .screen { animation: in .25s ease } @keyframes in { from { opacity: .3; transform: translateY(6px) } } }
+</style>
+
+<main>
+  <header class="intro">
+    <span class="eyebrow">Masa7a · workflow demo · assumed journeys, v1</span>
+    <h1>From “I need a space” to <span class="gt">signed and booked</span></h1>
+    <p class="muted">Three journeys: an individual booking a private gathering (Traditional), a business booking for a brand or public event (Professional), and a property owner listing a space. Every journey ends with a signed agreement and waiver. Click any step, or press Play.</p>
+    <div class="glossary">
+      <span><b>CR</b> = Commercial Registration (السجل التجاري)</span>
+      <span><b>Nafath</b> = national digital ID sign-in</span>
+      <span><b>Wathq</b> = Ministry of Commerce data service (CR lookup)</span>
+      <span><b>GEA</b> = General Entertainment Authority</span>
+      <span><b>REGA</b> = Real Estate General Authority</span>
+    </div>
+  </header>
+
+  <section class="tracks" id="tracks" aria-label="Choose a journey"></section>
+
+  <section class="panel">
+    <div class="rail-wrap"><div class="rail" id="rail"></div></div>
+    <div class="stage">
+      <div class="phone" aria-label="Screen preview"><div class="notch"></div><div class="screen" id="screen"></div></div>
+      <div class="details" id="details"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Traditional vs Professional at a glance</h2>
+    <div class="scroll"><table>
+      <thead><tr><th style="width:18%">Step</th><th>Traditional (individual)</th><th>Professional (business)</th></tr></thead>
+      <tbody>
+        <tr><td>Who signs up</td><td>A person, 18 or older, with a Saudi ID or Iqama</td><td>A company with an active CR, through its authorised signatory</td></tr>
+        <tr><td>Identity</td><td>Nafath only (about 1 minute)</td><td>Nafath for the signatory, plus CR lookup through Wathq, VAT number and national address</td></tr>
+        <tr><td>Event type</td><td>Private gatherings: graduations, family events, small workshops, shoots. No tickets, not open to the public.</td><td>Brand activations, pop-ups, launches, exhibitions, corporate events; public events allowed with a GEA permit</td></tr>
+        <tr><td>Permits</td><td>None needed; the app checks it stays private</td><td>GEA event permit for public entertainment; Civil Defense items for stages, structures, food trucks</td></tr>
+        <tr><td>Documents</td><td>None</td><td>Liability insurance, operating plan, vendor list with CRs, set-up schedule</td></tr>
+        <tr><td>Lead time</td><td>From 24 hours</td><td>2 to 6+ weeks for public events (permit time)</td></tr>
+        <tr><td>Payment</td><td>Mada, Apple Pay, STC Pay; refundable security deposit</td><td>Card, bank transfer or SADAD; tax invoice with VAT; deposit or bank guarantee</td></tr>
+        <tr><td>Agreement</td><td>Short booking agreement and waiver, signed with an OTP</td><td>Full venue contract and waiver, signed by the authorised signatory; booking depends on the permit</td></tr>
+        <tr><td>Support</td><td>AI WhatsApp assistant, a person on request</td><td>Named event coordinator plus the assistant</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section class="panel" id="waiver">
+    <h2>The waiver and agreement</h2>
+    <p class="muted">Signed at the end of every journey, after all information is in. One template, with clauses switched on by track. Shown to the user as short plain-language cards, each needing a tick, before the final signature.</p>
+    <div class="clauses"></div>
+    <div class="warnbox"><b>Before using it for real:</b> Saudi law generally won't let a contract excuse a party from liability for fraud or gross negligence, so the waiver limits risk but can't remove it. Courts work in Arabic, so the binding version needs an Arabic text. Have a Saudi lawyer review the template.</div>
+  </section>
+
+  <section class="panel">
+    <h2>Assumptions and open questions</h2>
+    <ol class="open">
+      <li><b>Your prototype link:</b> send it and I'll map each step here to the real screens and mark what's missing.</li>
+      <li><b>Where does Traditional end?</b> Assumed: anything public, ticketed, or over 150 guests moves to Professional.</li>
+      <li><b>Deposit:</b> assumed a card hold (example SAR 500) released 3 days after check-out if the condition report is clean.</li>
+      <li><b>Paperwork support fee</b> for permits: assumed an optional paid add-on for Professional bookings.</li>
+      <li><b>Freelancers</b> (creators, photographers) without a CR: assumed Traditional, with a “shoot” event type and a freelance licence field.</li>
+      <li><b>Integrations</b> (Nafath, Wathq, payment provider) are assumed; each needs an account or agreement before the real build.</li>
+    </ol>
+  </section>
+</main>
+
+<script>
+/* screen builders */
+const H = (t) => `<div class="s-h">${t}</div>`, S = (t) => `<div class="s-sub">${t}</div>`;
+const card = (inner) => `<div class="s-card">${inner}</div>`;
+const field = (k, v, ok) => `<div class="s-field"><span>${k}</span><b class="${ok ? "v" : ""}">${v}</b></div>`;
+const chips = (arr) => `<div class="s-chips">${arr.map(c => { const [t, cls] = Array.isArray(c) ? c : [c, ""]; return `<span class="s-chip ${cls}">${t}</span>`; }).join("")}</div>`;
+const note = (cls, title, text) => `<div class="s-note ${cls}"><b>${title}</b>${text}</div>`;
+const check = (arr) => `<div class="s-check">${arr.map(c => c.startsWith("!") ? `<div class="o">${c.slice(1)}</div>` : `<div>${c}</div>`).join("")}</div>`;
+const cta = (a, b) => `<div class="s-cta"><div class="s-btn">${a}</div>${b ? `<div class="s-btn alt">${b}</div>` : ""}</div>`;
+const row = (a, b, t) => `<div class="s-row ${t ? "t" : ""}"><span>${a}</span><span>${b}</span></div>`;
+const topBar = (label) => `<div class="s-top"><span class="s-logo"><i><svg viewBox="0 0 80 80" width="51%" height="51%" aria-hidden="true"><path d="M50 12 H22 A10 10 0 0 0 12 22 V58 A10 10 0 0 0 22 68 H58 A10 10 0 0 0 68 58 V30" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="68" cy="12" r="8.25" fill="#C4FB8D"/></svg></i>masa7a</span><span>${label}</span></div>`;
+const orb = (g, pos) => `<div class="orb" style="${pos};width:70%;aspect-ratio:1;background:${g}"></div>`;
+const AI = `<span class="s-ai">AI</span>`;
+
+/* shared renter steps */
+const discover = (q, tag) => ({ phase: "Discover", t: "Describe the event", screen: () => orb("var(--g-hero)", "right:-30%;top:-10%") + topBar("Step 1") + H("What are you planning?") + S("Describe it in your own words.") +
+    card(`<div style="font-size:13px">“${q}”</div>`) + chips([["Al Khobar", "on"], "This Friday", tag]) + note("info", "AI matching", "We read the description and pick spaces that fit the size, style and date.") + cta("Find spaces"),
+  does: "Types what they're planning in plain words, or picks a few filters.", collect: ["Event description", "City, date, guest count (filters)"], checks: ["AI turns the text into type, size, date and style", "Nothing is saved until they sign in"], why: "Lowest-effort start; the AI tag shows an AI feature is in use (SDAIA guidance).", time: "30 seconds" });
+const matches = (v1, v2) => ({ phase: "Discover", t: "Pick a space", screen: () => topBar("Step 2") + H("3 spaces fit") + S("Sorted by match.") +
+    card(`<div class="s-img"><span>Licences verified</span></div><b>${v1[0]}</b><div class="s-row"><span>${AI}${v1[1]} match</span><b>${v1[2]}</b></div>`) +
+    card(`<b>${v2[0]}</b><div class="s-row"><span>${AI}${v2[1]} match</span><b>${v2[2]}</b></div>`) + cta("View space"),
+  does: "Compares matched spaces and opens one.", collect: ["Nothing new"], checks: ["Only spaces with verified municipal licence and Civil Defense approval are shown", "Spaces too small for the guest count are hidden"], why: "We only list spaces whose own licences we've checked (legal check: municipal and Civil Defense rules).", time: "1–3 minutes" });
+const venue = (name, cap, rules) => ({ phase: "Choose", t: "Space details", screen: () => topBar("Step 3") + `<div class="s-img" style="height:110px"><span>${AI}Preview: set up for your event</span></div>` + H(name) +
+    chips([["Municipal licence ✓", "l"], ["Civil Defense ✓", "l"], [cap, "v"]]) + card(field("House rules", rules) + field("Not allowed", "Overnight stays · fireworks · open flames indoors")) + cta("Choose date and hours", "See AI set-up preview"),
+  does: "Reads the space details and rules; can open the AI set-up preview.", collect: ["Nothing new"], checks: ["AI preview is watermarked “AI preview”", "Listing shows the owner's REGA ad licence number"], why: "SDAIA asks for visible labels on AI images; REGA requires a licence on property ads.", time: "1–2 minutes" });
+const when = (d, h, adds, warn) => ({ phase: "Choose", t: "Date, hours, add-ons", screen: () => topBar("Step 4") + H("When?") + card(field("Date", d) + field("Hours", h)) +
+    S("Add-ons") + chips(adds) + (warn ? note("warn", "Lead time", warn) : note("ok", "Available", "No clash with other bookings.")) + cta("Continue"),
+  does: "Picks the date, hours and add-ons (furniture, lighting, AV, cleaning, security).", collect: ["Date and hours", "Add-ons"], checks: ["Calendar clash with the owner's calendar", "Lead time against the event type (permits)", "Hours inside the space's allowed times"], why: "Stops bookings that can't legally happen in time.", time: "1 minute" });
+const fork = (picked) => ({ phase: "Who's booking", t: "Individual or business?", fork: true, screen: () => topBar("Step 5") + H("Who's booking?") + S("This decides what we need from you.") +
+    card(`<b>${picked === "T" ? "● " : "○ "}Myself</b><span class="s-sub">Private gathering · no tickets · up to 150 guests</span>`) +
+    card(`<b>${picked === "P" ? "● " : "○ "}A business</b><span class="s-sub">Company with a CR · brand or public events · tax invoice</span>`) +
+    note("info", "Not sure?", "If anyone can buy a ticket or walk in, choose business.") + cta("Continue"),
+  does: "Chooses Traditional (myself) or Professional (a business).", collect: ["Booking type"], checks: ["Answers in step 4 can force Professional (tickets, open to public, over 150 guests)"], why: "Public entertainment events need a GEA permit, which only a registered organiser can get; individuals stay on the private-event path.", time: "10 seconds" });
+
+const after = (pro) => ({ phase: "After", t: "Check-out and review", screen: () => topBar("After the event") + H("All done") + card(field("Condition report", "12 photos uploaded", true) + field("Deposit", pro ? "Released, SAR 2,000" : "Released, SAR 500", true) + field("Invoice", pro ? "Tax invoice sent (VAT)" : "Receipt sent", true)) +
+    S("How was it?") + chips(["★★★★★", "Clean on arrival", "Great light"]) + cta("Send review", "Book again"),
+  does: "Uploads check-out photos, leaves a review.", collect: ["Check-out photos", "Rating and review"], checks: ["Photos compared with check-in", "If clean: deposit released within 3 days", pro ? "Damage claims go to the insurer" : "Damage above the deposit handled under the agreement"], why: "A clear, documented end protects renter, owner and us.", time: "3 minutes" });
+
+const TRACKS = {
+  traditional: { name: "Traditional renter", sub: "An individual booking a private gathering", kind: ["Individual", "l"], steps: [
+    discover("Graduation party for my sister, about 60 people, Friday evening", "60 guests"),
+    matches(["Courtyard house, Al Khobar", "94%", "SAR 350/h"], ["Rooftop terrace, Corniche", "88%", "SAR 420/h"]),
+    venue("Courtyard house, Al Khobar", "Up to 80 guests", "Music off by 11 pm · no smoking inside · leave as found"),
+    when("Fri 12 Dec", "6 pm – 11 pm (5 h)", [["Cleaning", "on"], ["Lighting", "on"], "Chairs", "Security"]),
+    fork("T"),
+    { phase: "Verify", t: "Sign in with Nafath", screen: () => topBar("Step 6") + H("Confirm it's you") + S("We use Nafath, so there's nothing to upload.") + card(field("Name", "Sara Al-Qahtani", true) + field("ID / Iqama", "1•••••••42", true) + field("Mobile", "05• ••• ••12", true)) + note("ok", "Verified", "Over 18 · details from Nafath") + cta("Continue"),
+      does: "Approves the sign-in in the Nafath app and confirms the mobile number by OTP.", collect: ["Name and ID number (from Nafath)", "Mobile number", "Email (optional)"], checks: ["Identity matched by Nafath", "Age 18 or older", "Not on our blocked list"], why: "We need to know who is responsible for the space (PDPL: consent screen shown before collecting).", time: "1 minute" },
+    { phase: "Event details", t: "Tell us about the event", screen: () => topBar("Step 7") + H("A few quick questions") + card(field("Type", "Graduation party") + field("Guests", "60") + field("Open to the public or ticketed?", "No")) + chips([["Music: speakers", "on"], ["Food: catering add-on", "on"], "Kids attending"]) + note("ok", "No permit needed", "Private event, no tickets, under 150 guests.") + cta("Continue"),
+      does: "Answers 5–6 simple questions.", collect: ["Event type", "Guest count", "Music, food, kids", "Public or private"], checks: ["Answer “yes” to public or tickets moves them to Professional", "Guest count within the space's limit"], why: "Private events not open to the public sit outside GEA event permits.", time: "1 minute" },
+    { phase: "Event details", t: "House rules", screen: () => topBar("Step 8") + H("House rules") + S("Tick each one.") + check(["Up to 80 people at any time", "Music off by 11 pm", "No smoking or open flames inside", "No overnight stay", "Leave the space as you found it"]) + cta("I agree"),
+      does: "Ticks each house rule.", collect: ["Rule acknowledgements (timestamped)"], checks: ["All rules ticked before continuing"], why: "Clear rules make the deposit and waiver fair and enforceable.", time: "30 seconds" },
+    { phase: "Pay", t: "Pay", screen: () => topBar("Step 9") + H("Payment") + card(row("Space · 5 h × SAR 350", "1,750") + row("Cleaning + lighting", "450") + row("Service fee", "220") + row("VAT 15% (on fee)", "33") + row("Total", "SAR 2,453", 1)) + note("info", "Deposit", "SAR 500 held on your card, released after the event.") + chips([["Mada", "on"], "Apple Pay", "STC Pay"]) + cta("Pay SAR 2,453"),
+      does: "Pays with Mada, Apple Pay or STC Pay.", collect: ["Payment (handled by the payment provider)"], checks: ["Payment through a SAMA-licensed provider; we never hold card data", "Deposit is a hold, not a charge"], why: "SAMA rules on holding other people's money (legal check).", time: "1 minute" },
+    { phase: "Sign", t: "Agreement and waiver", screen: () => topBar("Step 10") + H("Booking agreement and waiver") + S("Short version. Read the full text below.") + check(["I'm responsible for my guests and vendors", "I pay for damage beyond normal use", "I'll keep it private, with no tickets", "I accept the cancellation policy", "!I agree to photos for the condition report"]) + `<div class="s-sign">Sara</div>` + cta("Sign with OTP"),
+      does: "Ticks each clause card and signs with an OTP.", collect: ["Signed agreement (PDF, timestamped)", "Clause ticks"], checks: ["All required clauses ticked", "Signer equals the Nafath-verified person"], why: "This is the waiver you asked for; it's last so it covers everything entered above.", time: "2 minutes" },
+    { phase: "Day of", t: "Confirmed: access pass", screen: () => orb("var(--g-accent)", "left:-30%;top:-10%") + topBar("Booked") + H("You're booked") + `<div class="s-qr"></div>` + card(field("When", "Fri 12 Dec, 6–11 pm") + field("Address", "Shared 24 h before")) + `<div class="s-bubble ai">${AI}Hi Sara, I'm the Masa7a assistant (AI). Need extra chairs?</div>` + cta("Add to calendar"),
+      does: "Gets a QR access pass; check-in photos on arrival.", collect: ["Check-in photos"], checks: ["Exact address shared 24 hours before", "Assistant introduces itself as AI"], why: "Privacy for owners; AI disclosure (SDAIA).", time: "—" },
+    after(false),
+  ] },
+  professional: { name: "Professional renter", sub: "A business booking a brand or public event", kind: ["Business · CR", "v"], steps: [
+    discover("Product launch pop-up, 150 guests, open to the public, 2 days", "150 guests"),
+    matches(["Warehouse loft, Dammam", "96%", "SAR 480/h"], ["Showroom, King Fahd Rd", "90%", "SAR 650/h"]),
+    venue("Warehouse loft, Dammam", "Up to 200 guests", "Load-in from 8 am · stage up to 40 m² · power 63 A"),
+    when("Thu 22 – Fri 23 Jan", "10 am – 10 pm, 2 days", [["Stage", "on"], ["AV", "on"], ["Security", "on"], "Furniture"], "Public event: needs a GEA permit (about 30 working days). This date leaves 37 working days."),
+    fork("P"),
+    { phase: "Verify", t: "Verify the business", screen: () => topBar("Step 6") + H("Your business") + S("Enter the CR number; we fill in the rest.") + card(field("CR number", "2050•••••7", true) + field("Company", "Bright Lane Marketing Co.", true) + field("Status · expiry", "Active · Aug 2027", true) + field("VAT number", "3•••••••••00003", true)) + card(field("Signing for the company", "Ahmed Al-Harbi (Nafath)", true)) + note("ok", "Authorised", "Listed as manager on the CR.") + cta("Continue"),
+      does: "Enters the CR number; the signatory approves in Nafath.", collect: ["CR number → name, status, expiry, activities (Wathq)", "VAT number, national address", "Signatory identity (Nafath); delegation letter if not on the CR"], checks: ["CR is active and not expired", "Signatory is on the CR or holds a delegation", "VAT number valid for the tax invoice"], why: "A company contract must be signed by someone who can bind the company; tax invoices need the VAT number (ZATCA).", time: "3 minutes" },
+    { phase: "Event details", t: "Event and permits", screen: () => topBar("Step 7") + H("About the event") + card(field("Type", "Brand pop-up, open to the public") + field("Expected audience", "150 at once, ~900 per day") + field("Tickets", "Free registration")) + chips([["Stage", "on"], ["Food truck", "on"], "Pyrotechnics"]) + note("stop", "GEA permit needed", "Public entertainment event.") + card(`<b>How will you get it?</b><span class="s-sub">○ We have permit no. ___ <br>● We'll apply as a GEA-registered organiser<br>○ Paperwork support from Masa7a (add-on)</span>`) + cta("Continue"),
+      does: "Describes the event and chooses how the GEA permit is handled.", collect: ["Event type, audience, ticketing", "Stage, structures, food trucks, power", "Permit route"], checks: ["Public or ticketed → GEA permit required", "Structures or food trucks → Civil Defense items added", "Organiser registered with GEA, or paperwork add-on chosen"], why: "GEA permits for public entertainment; Civil Defense safety (legal check).", time: "5 minutes" },
+    { phase: "Documents", t: "Upload documents", screen: () => topBar("Step 8") + H("Documents") + S("Some can follow later, before the deadline.") + check(["Liability insurance certificate", "Event operating plan", "Vendor list with their CRs", "!GEA permit (due 10 Jan)", "!Stage engineer's sign-off (due 15 Jan)"]) + note("warn", "Deadlines", "If the permit isn't in by 10 Jan, the booking is cancelled with a full refund of the space fee.") + cta("Continue"),
+      does: "Uploads what they have now; gets deadlines for the rest.", collect: ["Insurance certificate (or buys cover from our partner)", "Operating plan, vendor list, set-up schedule", "Permit and safety documents (with due dates)"], checks: ["Insurance covers the dates and the venue", "Every vendor has an active CR", "Reminders before each due date"], why: "GEA asks for insurance and an operating plan; vendors must be licensed.", time: "10 minutes" },
+    { phase: "Pay", t: "Quote and payment", screen: () => topBar("Step 9") + H("Quote") + card(row("Space · 24 h × SAR 480", "11,520") + row("Stage, AV, security", "6,800") + row("Permit paperwork support", "1,500") + row("Service fee", "1,380") + row("VAT 15%", "3,330") + row("Total", "SAR 24,530", 1)) + note("info", "Deposit", "SAR 2,000 or a bank guarantee.") + chips([["Bank transfer", "on"], "SADAD", "Card"]) + cta("Accept quote and pay", "Download quote for approval"),
+      does: "Downloads the quote for internal approval, then pays.", collect: ["PO number (optional)", "Payment"], checks: ["Tax invoice issued with both VAT numbers (Fatoora)", "Funds held by the licensed payment provider until the event"], why: "ZATCA e-invoicing; SAMA rules on holding funds.", time: "1–3 days (company approval)" },
+    { phase: "Sign", t: "Contract and waiver", screen: () => topBar("Step 10") + H("Venue contract and waiver") + S("For Bright Lane Marketing Co.") + check(["The company is responsible for staff, vendors and guests", "Permits are the organiser's duty; booking depends on them", "Insurance stays valid for the whole event", "Capacity and safety rules apply", "Damage claims go to insurance first"]) + `<div class="s-sign">A. Al-Harbi</div>` + cta("Sign with Nafath"),
+      does: "The authorised signatory ticks each clause and signs with Nafath.", collect: ["Signed contract (PDF)", "Clause ticks, signer, time"], checks: ["Signer matches the CR or the delegation letter", "Permit deadline clause included"], why: "The waiver comes last so it covers every detail above, including the permit condition.", time: "5 minutes" },
+    { phase: "Day of", t: "Event coordination", screen: () => orb("var(--g-accent)", "left:-30%;top:-10%") + topBar("Booked") + H("Event hub") + card(field("Permit", "GEA approved · 08 Jan", true) + field("Coordinator", "Lama · on site 8 am") + field("Crew access", "14 people listed")) + check(["Load-in 8:00", "Civil Defense walk-through 9:30", "!Doors open 10:00"]) + `<div class="s-bubble ai">${AI}Your power checklist for the stage is ready.</div>` + cta("Open crew passes"),
+      does: "Shares crew passes; meets the coordinator; joins the safety walk-through.", collect: ["Crew list", "Check-in photos"], checks: ["Permit status shown in the hub", "Capacity counted at the door"], why: "Keeps the event inside its permit and safety limits.", time: "—" },
+    after(true),
+  ] },
+  owner: { name: "Space owner", sub: "Listing an idle property", kind: ["Supply", "l"], steps: [
+    { phase: "Start", t: "List your space", screen: () => orb("var(--g-hero)", "right:-30%;top:-10%") + topBar("Owners") + H("Turn empty months into income") + S("Free photos and listing. Commission only.") + card(`<b>○ I own it myself</b><span class="s-sub">Individual owner</span>`) + card(`<b>● A company owns it</b><span class="s-sub">Has a CR</span>`) + card(`<b>○ I manage it for the owner</b><span class="s-sub">Property manager or broker</span>`) + cta("Start listing"),
+      does: "Picks owner type: individual, company (CR) or manager.", collect: ["Owner type"], checks: ["Managers must show the owner's authorisation later"], why: "The same Traditional / Professional split, on the supply side.", time: "30 seconds" },
+    { phase: "Verify", t: "Identity and company", screen: () => topBar("Step 2") + H("Who owns it?") + card(field("Company (CR)", "Al-Shati Holding · active", true) + field("Signing", "Khalid Al-Dossary (Nafath)", true)) + note("ok", "Verified", "CR active · signatory listed") + cta("Continue"),
+      does: "Signs in with Nafath; companies add their CR number.", collect: ["Identity (Nafath)", "CR details (Wathq) for companies"], checks: ["CR active", "Signatory authorised"], why: "We contract only with people who can legally commit the property.", time: "2 minutes" },
+    { phase: "Verify", t: "Right to rent", screen: () => topBar("Step 3") + H("Proof you can rent it") + check(["Title deed number", "!Or: Ejar lease + landlord's written consent to sublet"]) + card(field("Title deed", "3•••••••••81", true) + field("Address", "Industrial Area 2, Dammam")) + cta("Continue"),
+      does: "Enters the title deed number, or the Ejar lease plus sublet consent.", collect: ["Title deed number", "Ejar lease and consent letter (if a tenant)"], checks: ["Deed matches the owner's identity", "Lease covers the booking period"], why: "A tenant can't sublet without the landlord's consent (legal check: Ejar).", time: "3 minutes" },
+    { phase: "Licences", t: "Space licences", screen: () => topBar("Step 4") + H("Is the space licensed?") + card(field("Municipal licence (Balady)", "Valid to Mar 2027", true) + field("Allowed use", "Commercial · exhibitions") + field("Civil Defense certificate", "Valid", true)) + chips([["Restrooms ✓", "l"], ["Accessible entrance ✓", "l"], ["2 fire exits", "v"]]) + note("warn", "Farm or heritage house?", "We'll add these later, case by case.") + cta("Continue"),
+      does: "Adds the municipal licence and Civil Defense certificate; answers basic safety questions.", collect: ["Municipal licence number and allowed use", "Civil Defense certificate", "Capacity, exits, restrooms, accessibility"], checks: ["Licence valid and allows events", "Not heritage or agricultural at launch", "Meets the event-hall checklist (Nov 2025 rules)"], why: "Not every idle space can legally host events (legal check).", time: "5 minutes" },
+    { phase: "Activate", t: "Visit and photos", screen: () => topBar("Step 5") + H("Book a free visit") + card(field("Visit", "Sun 14 Dec, 10 am") + field("We'll do", "Safety check · measurements · photos")) + `<div class="s-img"><span>Photos after the visit</span></div>` + cta("Confirm visit"),
+      does: "Books a free visit for vetting and professional photos.", collect: ["Visit time", "On-site notes"], checks: ["Space matches the documents", "Photos approved by the owner"], why: "Owner's permission is required for property photos; vetting is our promise to renters.", time: "1 hour on site" },
+    { phase: "Activate", t: "Price and calendar", screen: () => topBar("Step 6") + H("Price and availability") + card(field("Hourly price", "SAR 480") + `<div class="s-sub">${AI}Suggested: SAR 450–520 for January weekends</div>`) + chips([["Weekends", "on"], ["Weekday evenings", "on"], "Mornings"]) + card(field("Allowed events", "Pop-ups · launches · shoots · workshops")) + cta("Continue"),
+      does: "Sets price, open dates and allowed event types.", collect: ["Price", "Calendar", "Allowed event types", "House rules"], checks: ["AI price suggestion labelled as AI"], why: "Owner keeps control of which dates are open.", time: "5 minutes" },
+    { phase: "Payouts", t: "Payouts", screen: () => topBar("Step 7") + H("Where should we pay you?") + card(field("IBAN", "SA•• •••• •••• 4410", true) + field("VAT number", "3•••••••••00003", true)) + note("info", "How payouts work", "Paid by our licensed payment partner 3 days after each event, minus commission.") + cta("Continue"),
+      does: "Adds an IBAN and VAT number if registered.", collect: ["IBAN (held by the payment provider)", "VAT number"], checks: ["IBAN name matches the owner"], why: "SAMA rules: the licensed provider splits and pays out.", time: "2 minutes" },
+    { phase: "Sign", t: "Owner agreement and waiver", screen: () => topBar("Step 8") + H("Owner agreement") + check(["Commission: 12% per booking (test value)", "I keep the licences valid and tell you if they change", "Damage is claimed through the deposit and insurance", "I'm responsible for the building's structure and safety systems", "Masa7a lists the space under its REGA licence"]) + `<div class="s-sign">K. Al-Dossary</div>` + cta("Sign with Nafath"),
+      does: "Ticks each clause and signs with Nafath.", collect: ["Signed owner agreement"], checks: ["All clauses ticked", "Signer authorised"], why: "The owner's waiver and indemnity mirror the renter's, so risk is split clearly.", time: "5 minutes" },
+    { phase: "Live", t: "Listing goes live", screen: () => orb("var(--g-accent)", "left:-30%;top:-10%") + topBar("Live") + H("Your space is live") + `<div class="s-img"><span>Licences verified</span></div>` + card(field("REGA ad licence", "7200•••• (shown on listing)") + field("First request", "Bright Lane Marketing · 22–23 Jan")) + cta("Review request"),
+      does: "Sees the listing and reviews the first booking request.", collect: ["Accept or decline"], checks: ["Listing shows the REGA ad licence", "Owner sees renter type, event type and permit status before accepting"], why: "REGA ad rules; owners decide who uses their space.", time: "—" },
+  ] },
+};
+
+const CLAUSES_LIST = [
+  ["Responsibility", "The renter is responsible for everyone they bring: guests, staff and vendors.", ["Traditional", "Professional"]],
+  ["Assumption of risk", "Events carry risks (crowds, equipment, weather on rooftops). The renter accepts the normal risks of their own event.", ["Traditional", "Professional"]],
+  ["Damage and deposit", "Damage beyond normal use is paid from the deposit first, then insurance, then by the renter. Check-in and check-out photos are the evidence.", ["Traditional", "Professional", "Owner"]],
+  ["Follow the law", "No activity that needs a permit without that permit; no tickets or public access on a Traditional booking.", ["Traditional", "Professional"]],
+  ["Permits as a condition", "A public event booking depends on the GEA permit arriving by the stated date; if it doesn't, the booking ends with a refund of the space fee.", ["Professional"]],
+  ["Capacity and safety", "Stay within capacity; keep exits clear; no fireworks or open flames unless approved by Civil Defense.", ["Traditional", "Professional"]],
+  ["Insurance", "Professional bookings keep liability insurance valid for the whole event; owners keep building insurance.", ["Professional", "Owner"]],
+  ["Indemnity", "Each side covers claims caused by its own breach or negligence.", ["Traditional", "Professional", "Owner"]],
+  ["Cancellation", "Full refund up to 7 days before; 50% up to 48 hours before; after that, no refund of the space fee.", ["Traditional", "Professional"]],
+  ["Owner's duties", "Keep licences valid, the structure safe and safety systems working; report changes straight away.", ["Owner"]],
+  ["AI previews", "Set-up previews are AI pictures for planning only; the real space may differ.", ["Traditional", "Professional"]],
+  ["Personal data", "We use your data to run the booking and keep it as the PDPL requires; consent for anything else is asked separately.", ["Traditional", "Professional", "Owner"]],
+  ["Law and disputes", "Saudi law applies. Disputes go first to mediation by Masa7a, then to the competent Saudi court.", ["Traditional", "Professional", "Owner"]],
+];
+
+/* rendering */
+const $ = s => document.querySelector(s);
+let trackKey = "traditional", idx = 0, timer = null;
+
+function renderTracks() {
+  $("#tracks").innerHTML = Object.entries(TRACKS).map(([k, t]) =>
+    `<button class="track" id="track-${k}" aria-pressed="${k === trackKey}" data-k="${k}"><span class="k" style="background:var(--${t.kind[1] === "l" ? "lime" : t.kind[1] === "v" ? "vtint" : "mint"})">${t.kind[0]}</span><b>${t.name}</b><small>${t.sub} · ${t.steps.length} steps</small></button>`).join("");
+}
+function renderRail() {
+  const steps = TRACKS[trackKey].steps;
+  const phases = [];
+  steps.forEach((s, i) => { let p = phases[phases.length - 1]; if (!p || p.name !== s.phase) phases.push(p = { name: s.phase, items: [] }); p.items.push([s, i]); });
+  $("#rail").innerHTML = phases.map(p => `<div class="phase"><div class="phase-name">${p.name}</div><div class="phase-steps">${p.items.map(([s, i]) =>
+    `<button class="dot ${i < idx ? "done" : ""} ${s.fork ? "fork" : ""}" data-i="${i}" ${i === idx ? 'aria-current="step"' : ""}><i>${i + 1}</i>${s.t}</button>`).join("")}</div></div>`).join("");
+  const cur = $("#rail [aria-current]"); if (cur) cur.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+}
+function renderStep() {
+  const t = TRACKS[trackKey], s = t.steps[idx];
+  $("#screen").innerHTML = s.screen();
+  $("#details").innerHTML = `
+    <div class="head"><span class="badge">${t.name} · step ${idx + 1} of ${t.steps.length} · ${s.phase}</span><h2>${s.t}</h2></div>
+    <div class="dgrid">
+      <div class="dbox"><h3>What they do</h3><p>${s.does}</p></div>
+      <div class="dbox"><h3>What we collect</h3><ul>${s.collect.map(x => `<li>${x}</li>`).join("")}</ul></div>
+      <div class="dbox"><h3>What the system checks</h3><ul>${s.checks.map(x => `<li>${x}</li>`).join("")}</ul></div>
+      <div class="dbox why"><h3>Why</h3><p>${s.why}</p><p class="muted" style="font-size:13.5px">Time: ${s.time}</p></div>
+    </div>
+    <div class="nav">
+      <button class="btn" id="prev" ${idx === 0 ? "disabled" : ""}>← Back</button>
+      <button class="btn p" id="next" ${idx === t.steps.length - 1 ? "disabled" : ""}>Next step →</button>
+      <button class="btn" id="play">${timer ? "Pause" : "▶ Play"}</button>
+      <span class="count">${idx + 1} / ${t.steps.length}</span>
+    </div>`;
+  $("#prev").onclick = () => go(idx - 1); $("#next").onclick = () => go(idx + 1); $("#play").onclick = togglePlay;
+  renderRail();
+}
+function go(i) { const n = TRACKS[trackKey].steps.length; idx = Math.max(0, Math.min(n - 1, i)); renderStep(); }
+function togglePlay() {
+  if (timer) { clearInterval(timer); timer = null; renderStep(); return; }
+  timer = setInterval(() => { if (idx >= TRACKS[trackKey].steps.length - 1) { clearInterval(timer); timer = null; renderStep(); } else go(idx + 1); }, 3200);
+  renderStep();
+}
+function setTrack(k) { if (!TRACKS[k]) k = "traditional"; trackKey = k; idx = 0; if (timer) { clearInterval(timer); timer = null; } renderTracks(); renderStep(); }
+$("#tracks").addEventListener("click", e => { const b = e.target.closest(".track"); if (b) location.hash = b.dataset.k; });
+$("#rail").addEventListener("click", e => { const b = e.target.closest(".dot"); if (b) go(+b.dataset.i); });
+document.addEventListener("keydown", e => { if (e.target.closest("input,select,textarea")) return; if (e.key === "ArrowRight") go(idx + 1); if (e.key === "ArrowLeft") go(idx - 1); });
+addEventListener("hashchange", () => setTrack(location.hash.slice(1)));
+
+document.querySelector(".clauses").innerHTML = CLAUSES_LIST.map(([t, d, who]) => `<div class="clause"><h4>${t}</h4><p>${d}</p><div class="who">${who.map(w => `<span>${w}</span>`).join("")}</div></div>`).join("");
+setTrack(location.hash.slice(1) || "traditional");
+</script>

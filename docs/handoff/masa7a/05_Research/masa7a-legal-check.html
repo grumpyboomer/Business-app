@@ -1,0 +1,223 @@
+<meta charset="utf-8">
+<title>Masa7a Legal Check</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column; verdict first, then conflicts to fix, then the rule-by-rule register as a table, then checklists and sources. Fresh Signal brand. */
+:root {
+  --bg: #F5F7FC; --surface: #FFFFFF; --ink: #0B1240; --slate: #5A6488; --line: #E3E7F2;
+  --violet: #5B26FE; --mint: #E3FBF3; --vtint: #EFE8FF; --lime: #F1FDE4;
+  --must: #C21D4A; --must-bg: #FFE9EF; --should: #8A5A00; --should-bg: #FFF4D6; --watch: #0E7A6E; --watch-bg: #E3FBF3;
+  --head: "Lexend", "Segoe UI", sans-serif; --body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0B1240; --surface: #141C52; --ink: #F5F7FC; --slate: #A9B2D6; --line: #262F6B; --violet: #B49BFF; --mint: #0F2E4A; --vtint: #231A5E; --lime: #17324A;
+  --must: #FF8FAE; --must-bg: #3A1630; --should: #F5C66B; --should-bg: #3A2E12; --watch: #6FE6D2; --watch-bg: #0F2E4A; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #0B1240; --surface: #141C52; --ink: #F5F7FC; --slate: #A9B2D6; --line: #262F6B; --violet: #B49BFF; --mint: #0F2E4A; --vtint: #231A5E; --lime: #17324A;
+  --must: #FF8FAE; --must-bg: #3A1630; --should: #F5C66B; --should-bg: #3A2E12; --watch: #6FE6D2; --watch-bg: #0F2E4A; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--body); margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 72px }
+main { max-width: 980px; margin: 0 auto; display: grid; gap: 28px }
+h1, h2, h3 { font-family: var(--head); margin: 0; text-wrap: balance; letter-spacing: -.015em }
+h1 { font-size: clamp(32px, 5.5vw, 52px); line-height: 1.05 }
+h2 { font-size: clamp(22px, 3vw, 28px); line-height: 1.2 }
+h3 { font-size: 18px; line-height: 1.3 }
+p { margin: 0; max-width: 70ch }
+a { color: var(--violet) }
+.muted { color: var(--slate) }
+.eyebrow { font: 600 12px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--slate) }
+section { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: clamp(18px, 3.5vw, 32px); display: grid; gap: 18px; min-width: 0 }
+.intro { display: grid; gap: 14px }
+.note { font-size: 14px; color: var(--slate); border-left: 3px solid var(--line); padding-left: 12px }
+.tag { display: inline-block; font: 700 11px/1 var(--body); letter-spacing: .06em; text-transform: uppercase; padding: 5px 8px; border-radius: 6px; white-space: nowrap }
+.must { color: var(--must); background: var(--must-bg) } .should { color: var(--should); background: var(--should-bg) } .watch { color: var(--watch); background: var(--watch-bg) }
+.conflicts { display: grid; gap: 14px }
+.conflict { border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 10px }
+.conflict .top { display: flex; gap: 10px; align-items: center; flex-wrap: wrap }
+.swap { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.swap div { border-radius: 10px; padding: 10px 12px; font-size: 14.5px }
+.swap .from { background: var(--must-bg) } .swap .to { background: var(--lime) }
+.swap b { display: block; font: 600 11px/1.2 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--slate); margin-bottom: 4px }
+@media (max-width: 640px) { .swap { grid-template-columns: 1fr } }
+.where { font-size: 13.5px; color: var(--slate) }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px }
+table { border-collapse: collapse; width: 100%; min-width: 860px; font-size: 14px }
+th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line) }
+th { font: 600 11.5px/1.2 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--slate); background: var(--bg); position: sticky; top: 0 }
+tr:last-child td { border-bottom: 0 }
+td:first-child { font-weight: 600; width: 16% }
+.check { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px }
+.check li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 15px }
+.check li::before { content: ""; width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid var(--violet); margin-top: 4px }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px }
+.grid2 > div { min-width: 0 }
+ol.src { margin: 0; padding-left: 22px; display: grid; gap: 6px; font-size: 14px; overflow-wrap: anywhere }
+.verdict { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px }
+.verdict div { border-radius: 14px; padding: 16px; display: grid; gap: 6px }
+.verdict b { font: 700 28px/1 var(--head) }
+:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px }
+</style>
+
+<main>
+  <header class="intro">
+    <span class="eyebrow">Masa7a · Saudi legal and regulatory check · 30 November 2026</span>
+    <h1>What Saudi law asks of us</h1>
+    <p class="muted">Every Saudi rule we found that touches renting spaces by the hour, hosting events, running an online marketplace, taking payments, handling data and using AI, what each one means for Masa7a, and where our current material conflicts with it.</p>
+    <p class="note">Research summary, not legal advice. Several points rely on law-firm and news summaries rather than the official text, and the new entertainment law's implementing rules are still settling. Confirm the items marked <span class="tag must">Must</span> with REGA, GEA, Balady and a Saudi lawyer before launch.</p>
+  </header>
+
+  <section>
+    <h2>The short version</h2>
+    <div class="verdict">
+      <div style="background:var(--must-bg)"><b style="color:var(--must)">5</b><span>things we must change or license before launch</span></div>
+      <div style="background:var(--should-bg)"><b style="color:var(--should)">6</b><span>things to build into how the product works</span></div>
+      <div style="background:var(--watch-bg)"><b style="color:var(--watch)">4</b><span>things to keep an eye on</span></div>
+    </div>
+    <p>The idea is legal and fits the direction the Kingdom is pushing (more events, less idle property). The risks sit in three places: <b>we act like a real estate broker</b> (REGA licence), <b>not every idle space can legally host events</b> (municipal licence, Civil Defense, use class), and <b>two claims in our BMC, VPC and brandbook overpromise</b> (vacancy-fee savings and “permit-ready”).</p>
+  </section>
+
+  <section>
+    <h2>Conflicts in our current material</h2>
+    <p class="muted">Each card shows what we say now, what to say instead, and where it appears.</p>
+    <div class="conflicts">
+
+      <div class="conflict"><div class="top"><span class="tag must">Must</span><h3>Vacancy-fee savings are overstated</h3></div>
+        <p>The vacant-buildings fee (up to 5% of value) applies only in areas named by ministerial decision. The first confirmed roll-out is white land in Riyadh; we found no decision covering vacant buildings in Dammam, Khobar or Dhahran. A building also counts as vacant if it is empty for six months of the year, so a few hourly bookings may not take an owner out of the fee. Our Deliverable 2 already noted the fee was not yet applied in the Eastern Province, but the BMC and VPC still promise it.</p>
+        <div class="swap"><div class="from"><b>Now</b>New income from idle space, offsetting vacancy fees of up to 5%</div><div class="to"><b>Change to</b>New income from idle space, with no long lease. Where vacancy fees apply, regular use can help.</div></div>
+        <p class="where">Where: BMC Value Propositions (for owners) · VPC Owners pains and pain relievers · Brandbook p. 7 “The problem we solve” · Prototype handoff README.</p></div>
+
+      <div class="conflict"><div class="top"><span class="tag must">Must</span><h3>We can't promise permits</h3></div>
+        <p>Public entertainment events need a GEA permit applied for by an approved organiser, with the site owner's approval, an operating plan and liability insurance. The venue needs its own municipal licence and Civil Defense approval. We can prepare and coordinate, but the authorities decide, and processing takes about 30 working days for a GEA permit.</p>
+        <div class="swap"><div class="from"><b>Now</b>Permit coordination service · Permit steps handled for you · “Permit-ready”</div><div class="to"><b>Change to</b>Permit guidance and paperwork support · “Permit-ready” only for spaces whose own licences are verified, with the 2–6 week lead time shown at booking</div></div>
+        <p class="where">Where: VPC Renters products and pain relievers · Brandbook glossary and voice examples · App venue card chip.</p></div>
+
+      <div class="conflict"><div class="top"><span class="tag must">Must</span><h3>Marketing other people's property needs a REGA licence</h3></div>
+        <p>Under the Real Estate Brokerage Law (in force since January 2023), brokerage, property marketing and online property platforms need a FAL licence from REGA, and each listing ad needs an ad licence. REGA licenses “electronic real estate platforms” specifically. Hourly event use is a grey area, but our commission-on-booking model looks like brokerage, so assume we need it.</p>
+        <div class="swap"><div class="from"><b>Now</b>Not mentioned anywhere</div><div class="to"><b>Add</b>Key Activities: “Licensed by REGA as an e-platform (FAL)”. Cost Structure: licensing and the brokerage course. Key Partners: REGA.</div></div>
+        <p class="where">Where: BMC Key Activities, Key Partners, Cost Structure · Financial Brief cost lines · Pitch deck “How it works”.</p></div>
+
+      <div class="conflict"><div class="top"><span class="tag must">Must</span><h3>Some spaces on our list carry extra rules</h3></div>
+        <p>Warehouses and shops: a commercial licence's activity cannot simply be changed; event use needs the right building use or a temporary licence (up to 180 days), plus Civil Defense. Event halls must meet the November 2025 rules (separate restrooms, accessibility, fire safety). Farms are zoned agricultural, and tourism use there needs a three-ministry licence. Heritage houses fall under the Antiquities, Museums and Urban Heritage Law. Any overnight stay becomes a Ministry of Tourism hospitality activity.</p>
+        <div class="swap"><div class="from"><b>Now</b>Warehouses, shops, rooftops, farms, heritage houses, all listed the same way</div><div class="to"><b>Change to</b>Launch with spaces that already hold a valid municipal licence (shops, licensed halls, commercial rooftops). Add farms and heritage houses later, case by case. No overnight stays.</div></div>
+        <p class="where">Where: BMC Customer Segments (supply) · Proposal scope · GTM “seed supply” plan.</p></div>
+
+      <div class="conflict"><div class="top"><span class="tag must">Must</span><h3>Holding renters' money needs a SAMA-licensed partner</h3></div>
+        <p>Taking a payment and passing it to the owner is close to “acquiring” under SAMA's payment rules, which require a licence and separate customer funds. We should not hold the money ourselves.</p>
+        <div class="swap"><div class="from"><b>Now</b>Booking commission, collected by us (implied)</div><div class="to"><b>Change to</b>Payments through a SAMA-licensed provider with split payouts. We invoice only our commission and fees.</div></div>
+        <p class="where">Where: BMC Key Partners (add payment provider) · Revenue Streams wording · Prototype checkout.</p></div>
+
+      <div class="conflict"><div class="top"><span class="tag should">Should</span><h3>AI features need labels and a data plan</h3></div>
+        <p>SDAIA's deepfake guidelines ask for visible watermarks on synthetic images, and its generative-AI guidance asks us to tell people when they're talking to AI. Our set-up previews are AI images of real places, and the WhatsApp assistant is AI. Using foreign AI services means personal data leaves the Kingdom, which the PDPL regulates (separate consent and safeguards; criminal penalties for unlawful transfers).</p>
+        <div class="swap"><div class="from"><b>Now</b>AI and cloud providers (existing AI services, not our own models)</div><div class="to"><b>Add</b>“AI preview” watermark on every generated image · Assistant says it is AI in its first message · Prefer AI and cloud providers hosted in KSA, or get transfer consent</div></div>
+        <p class="where">Where: BMC Key Partners and Key Resources · Brandbook AI tag rule · Prototype preview and chat screens.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Rule-by-rule register</h2>
+    <p class="muted">Scroll sideways on small screens. The numbers in the last column point to the sources at the bottom.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Area and authority</th><th>What the rule says</th><th>What it means for us</th><th>Action</th><th>Level</th><th>Src</th></tr></thead>
+      <tbody>
+        <tr><td>Real estate brokerage · REGA</td><td>Brokerage, property marketing and online property platforms need a FAL licence; ads need an ad licence; platforms need published privacy and terms, and a name matching the CR. 71 e-platforms are licensed.</td><td>Our listing-plus-commission model is very likely covered.</td><td>Apply for the FAL e-platform licence; one founder takes the brokerage course; get ad licences per listing.</td><td><span class="tag must">Must</span></td><td>1, 2, 3</td></tr>
+        <tr><td>Entertainment events · GEA</td><td>Public entertainment events, shows and live performances need a GEA permit. The applicant is a registered organiser and provides the owner's approval, an operating plan and liability insurance. About 30 working days; free.</td><td>Renters running public events (pop-ups with an audience, shows, exhibitions) need the permit. Private shoots and closed gatherings generally don't.</td><td>Ask each booking whether it is public; if yes, show the GEA steps and lead time and block bookings that are too soon.</td><td><span class="tag must">Must</span></td><td>4, 5</td></tr>
+        <tr><td>New Entertainment Activities Law · GEA</td><td>Every entertainment and “supporting” activity needs GEA authorisation; supporting activities include reservation and ticketing services. Private events not open to the public are excluded. GEA may charge up to 10% of ticket revenue. Comply by 10 June 2027.</td><td>If we take bookings or sell tickets for public entertainment events, we may be a “supporting activity”.</td><td>Don't sell tickets at launch; ask a lawyer whether venue booking counts as “reservation services”.</td><td><span class="tag should">Should</span></td><td>6, 7, 8</td></tr>
+        <tr><td>Municipal licence · Balady / MOMAH</td><td>A commercial licence's activity can't be changed (only a similar one added). Temporary commercial licences cover up to 180 days, including events. Event site permits attach to a valid commercial licence and lapse with it.</td><td>An idle warehouse is not automatically a legal event venue.</td><td>Check every space's municipal licence and building use before listing; use temporary licences for seasonal activations.</td><td><span class="tag must">Must</span></td><td>9, 10, 11</td></tr>
+        <tr><td>Event and exhibition halls · MOMAH</td><td>Since November 2025: municipal licence with valid CR and Civil Defense approval, planning compliance, building code, fire safety, separate restrooms, accessibility.</td><td>The bar for permanent event venues.</td><td>Use it as our vetting checklist.</td><td><span class="tag should">Should</span></td><td>12, 13</td></tr>
+        <tr><td>Fire safety · Civil Defense (Salamah)</td><td>Safety approval comes before the municipal licence is issued; applied for through Salamah.</td><td>No venue without valid Civil Defense approval.</td><td>Collect the safety certificate at onboarding; show it in the listing.</td><td><span class="tag must">Must</span></td><td>9, 14</td></tr>
+        <tr><td>Leases · Ejar</td><td>Leases must be registered on Ejar; the September 2025 rent rules apply to contracts over three months. Hourly event use isn't clearly covered.</td><td>Our hourly booking terms are probably not Ejar leases, but owners who are tenants need the landlord's consent to sublet.</td><td>Ask owners for the title deed, or the Ejar lease plus written sublet consent.</td><td><span class="tag should">Should</span></td><td>15, 16</td></tr>
+        <tr><td>Vacant properties fee · MOMAH</td><td>Up to 5% of value a year on vacant buildings, only in designated areas; vacant means empty for six months of the year. Rules approved May 2026.</td><td>A selling point only where it applies; not confirmed for the Eastern Province.</td><td>Reword our claims (see conflicts); re-check the designated-areas list before the expo.</td><td><span class="tag watch">Watch</span></td><td>17, 18, 19</td></tr>
+        <tr><td>Tourism hospitality · Ministry of Tourism</td><td>Overnight private accommodation needs a tourism licence; platforms need ministry licensing (Gathern was the first).</td><td>Farm or chalet bookings with overnight stays would put us in this regime.</td><td>Keep bookings daytime and evening only; no overnight stays.</td><td><span class="tag should">Should</span></td><td>20, 21</td></tr>
+        <tr><td>Heritage · Heritage Commission</td><td>Heritage buildings are protected under the Antiquities, Museums and Urban Heritage Law and its regulation.</td><td>Heritage houses can't be “activated” freely.</td><td>Treat heritage listings as partnerships approved by the Commission, not standard listings.</td><td><span class="tag watch">Watch</span></td><td>22</td></tr>
+        <tr><td>Payments · SAMA</td><td>Payment services, including acquiring, need a SAMA licence; customer funds must be kept separate.</td><td>We shouldn't hold renters' money ourselves.</td><td>Use a licensed provider with split payouts.</td><td><span class="tag must">Must</span></td><td>23, 24</td></tr>
+        <tr><td>E-commerce · Ministry of Commerce</td><td>Publish identity, contact details and terms; users get one week's notice of term changes; 7-day cancellation for unused services, with exceptions.</td><td>Applies to our site and app.</td><td>Clear terms, cancellation and refund policy per booking; register the e-store.</td><td><span class="tag should">Should</span></td><td>25, 26</td></tr>
+        <tr><td>Tax · ZATCA</td><td>VAT registration is mandatory above SAR 375,000 a year (voluntary above SAR 187,500); e-invoicing through Fatoora; marketplaces can be the deemed supplier for unregistered sellers.</td><td>Individual owners are often not VAT-registered.</td><td>Plan VAT on commission; get advice on deemed-supplier rules before passing the threshold.</td><td><span class="tag should">Should</span></td><td>27, 28</td></tr>
+        <tr><td>Personal data · SDAIA (PDPL)</td><td>Consent is the main legal basis; transfers abroad need conditions and safeguards; enforced since September 2024; prison terms for serious breaches.</td><td>Covers renter and owner data, WhatsApp chats and AI processing.</td><td>Privacy notice, consent screens, data inventory, KSA hosting where possible.</td><td><span class="tag should">Should</span></td><td>29, 30</td></tr>
+        <tr><td>AI content · SDAIA</td><td>Deepfake guidelines (2025): no impersonation; visible, tamper-resistant watermarks on synthetic content. Generative-AI guidance: disclose AI interaction.</td><td>Set-up previews and the assistant.</td><td>Watermark previews; assistant discloses it's AI.</td><td><span class="tag should">Should</span></td><td>31</td></tr>
+        <tr><td>Advertising · GCAM (Mawthooq)</td><td>People advertising on social media for others need a Mawthooq licence.</td><td>Creator and influencer campaigns in our go-to-market plan.</td><td>Work only with licensed creators for paid posts.</td><td><span class="tag watch">Watch</span></td><td>32</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section>
+    <h2>Checklists</h2>
+    <div class="grid2">
+      <div><h3 style="margin-bottom:10px">Before launch (the company)</h3>
+        <ul class="check">
+          <li>Commercial registration with the right activities (online platform, real estate brokerage or marketing, event services)</li>
+          <li>REGA FAL e-platform licence; brokerage course done</li>
+          <li>Terms of use, privacy notice, cancellation and refund policy published</li>
+          <li>Contract with a SAMA-licensed payment provider (split payouts)</li>
+          <li>Liability insurance partner for hosts and events</li>
+          <li>PDPL basics: consent, data inventory, provider agreements, hosting decision</li>
+          <li>AI labels: preview watermark, assistant disclosure</li>
+          <li>Trademark “Masa7a” with SAIP</li>
+          <li>Lawyer's view on GEA “supporting activity” and the 10 June 2027 deadline</li>
+        </ul></div>
+      <div><h3 style="margin-bottom:10px">Before listing a space</h3>
+        <ul class="check">
+          <li>Owner's title deed, or Ejar lease plus the landlord's written sublet consent</li>
+          <li>Valid municipal licence that allows the intended use, or a plan for a temporary licence</li>
+          <li>Civil Defense safety approval</li>
+          <li>Capacity, exits, restrooms and accessibility recorded</li>
+          <li>Heritage Commission approval if heritage-listed</li>
+          <li>No overnight stays</li>
+          <li>REGA ad licence for the listing</li>
+        </ul>
+        <h3 style="margin:18px 0 10px">Before confirming a booking</h3>
+        <ul class="check">
+          <li>Public or private event? If public, GEA permit status and dates checked</li>
+          <li>Lead time is long enough for permits (2–6 weeks)</li>
+          <li>Insurance certificate in place</li>
+        </ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Still open</h2>
+    <ul class="check">
+      <li>Does an hourly event booking legally count as real estate brokerage? (REGA)</li>
+      <li>Does a venue-booking platform count as “reservation services” under the new entertainment law? (GEA, by June 2027)</li>
+      <li>Is the vacant-buildings fee designated anywhere in the Eastern Province? (MOMAH ministerial decisions)</li>
+      <li>Which use classes allow events in a former warehouse without a new building permit? (Balady)</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Sources</h2>
+    <ol class="src">
+      <li><a href="https://rega.gov.sa/en/rega-services/eservices/license-of-electronic-real-estate-platforms/">REGA: License of Electronic Real Estate Platforms</a></li>
+      <li><a href="https://rega.gov.sa/en/media-center/news-announcements/rega-licenses-71-electronic-real-estate-platforms/">REGA: 71 e-platforms licensed</a></li>
+      <li><a href="https://rega.gov.sa/en/media-center/news-announcements/rega-more-than-46-000-fal-real-estate-licenses-issued-since-implementation-of-real-estate-brokerage-law-including-over-11-000-in-q1-2024/">REGA: FAL licences under the Brokerage Law</a></li>
+      <li><a href="https://www.my.gov.sa/wps/portal/snp/servicesDirectory/servicedetails/17407/!ut/p/z0/04_Sj9CPykssy0xPLMnMz0vMAfIjo8zivQIsTAwdDQz9LQwNzQwCnS0tXPwMvYwN3A30g1Pz9L30o_ArAppiVOTr7JuuH1WQWJKhm5mXlq8fYWhuYmCuX5DtHg4AA4oX7w!!/">my.gov.sa: GEA Event Permit Request</a></li>
+      <li><a href="https://webook.com/business/en/blog/saudi-arabia-event-market-entry-guide/event-permits-licensing">webook: Saudi event permits, steps and timelines</a></li>
+      <li><a href="https://www.twobirds.com/en/insights/2026/saudi-arabia/overview-of-saudi-arabias-new-entertainment-activities-and-supporting-activities-law">Bird &amp; Bird: New Entertainment Activities and Supporting Activities Law</a></li>
+      <li><a href="https://www.lexismiddleeast.com/news/2026-07-06_57/en">Lexis Middle East: New law mandates licensing and oversight</a></li>
+      <li><a href="https://www.spa.gov.sa/en/N2627087">SPA: Entertainment Activities Regulation</a></li>
+      <li><a href="https://balady.gov.sa/en/services/issuing-commercial-license">Balady: Issuing a commercial license</a></li>
+      <li><a href="https://qanoniah.com/en/File/5EWdAN8a3LJZPJ4LJMD9pz2mP-Implementing-Regulation-of-the-Law-of-Municipal-Licensing-Procedures">Implementing Regulation of the Municipal Licensing Procedures Law</a></li>
+      <li><a href="https://balady.gov.sa/en/services/event-site-permit-service">Balady: Event site permit service</a></li>
+      <li><a href="https://www.balady.gov.sa/en/news/ministry-municipalities-and-housing-approves-regulatory-requirements-event-and-exhibition">Balady: Requirements for event and exhibition halls</a></li>
+      <li><a href="https://cdn.saudigazette.com.sa/article/656929">Saudi Gazette: Event hall requirements (27 Nov 2025)</a></li>
+      <li><a href="https://www.liuyangfireworks.net/blog/saudi-event-pyrotechnics-permit-guide.html">Guide: GEA and Civil Defence permits via Salamah</a></li>
+      <li><a href="https://www.eversheds-sutherland.com/en/saudi-arabia/insights/the-big-freeze-saudi-arabia-introduces-rent-freeze-and-automatic-renewal">Eversheds Sutherland: Rent freeze and Ejar registration (Sept 2025)</a></li>
+      <li><a href="https://www.satestate.com/insights/how-commercial-leasing-works-saudi-arabia">How commercial leasing works in Saudi Arabia</a></li>
+      <li><a href="https://www.kslaw.com/insights/articles/saudi-arabia-issues-implementing-regulations-for-white-land-fees-and-vacant-properties-fees">King &amp; Spalding: White land and vacant properties fees regulations</a></li>
+      <li><a href="https://www.deloitte.com/middle-east/en/services/tax/perspectives/saudi-arabia-approves-vacant-real-estate-tax-regulations.html">Deloitte: Vacant real estate fee regulations</a></li>
+      <li><a href="https://momah.gov.sa/en/node/16597">MOMAH: Executive regulations for vacant property fees</a></li>
+      <li><a href="https://cdn.mt.gov.sa/mtportal/mt-fe-production/content/policies-regulations/documents/tourism-regulations/Hospitality-Facilities-Regulations-En-V013.pdf">Ministry of Tourism: Hospitality Facilities Regulations</a></li>
+      <li><a href="https://gulfnews.com/world/gulf/saudi/private-properties-up-for-holiday-rental-in-saudi-arabia-1.1594718521304">Gulf News: Gathern licensed for private holiday rentals</a></li>
+      <li><a href="https://qanoniah.com/en/File/EdJG8m4pa1LVAQlogr2bq5W60-Implementing-Regulation-for-Antiquities-and-Urban-Heritage">Implementing Regulation for Antiquities and Urban Heritage</a></li>
+      <li><a href="https://www.sama.gov.sa/ar-sa/payment/Documents/payment_services_PROVIDER_Regulations.pdf">SAMA: Payment Services Provider Regulations</a></li>
+      <li><a href="https://misa.gov.sa/app/uploads/2025/08/Law-of-Payments-and-Payment-Services.pdf">Law of Payments and Payment Services</a></li>
+      <li><a href="https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf">E-Commerce Law (text)</a></li>
+      <li><a href="https://mc.gov.sa/en/Communityparticipation/Pages/01.aspx">Ministry of Commerce: E-Commerce System</a></li>
+      <li><a href="https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Guideline-on-Electronic-Commerce-under-VAT-Provisions.pdf">ZATCA: E-commerce under VAT</a></li>
+      <li><a href="https://kpmg.com/sa/en/insights/tax-insights/vat-guideline-for-persons-obligated-to-pay-tax-in-special-cases-deemed-suppliers.html">KPMG: VAT deemed suppliers guideline</a></li>
+      <li><a href="https://cms.law/en/omn/legal-updates/one-year-anniversary-saudi-personal-data-protection-law">CMS: Saudi PDPL one year on</a></li>
+      <li><a href="https://www.kslaw.com/insights/articles/international-personal-data-transfers-under-saudi-arabias-data-protection-law">King &amp; Spalding: International data transfers under the PDPL</a></li>
+      <li><a href="https://www.arabnews.com/node/2642878">Arab News: SDAIA deepfake guidelines</a></li>
+      <li><a href="https://www.arabnews.pk/node/2176661">Arab News: GCAM Mawthooq licence rules</a></li>
+    </ol>
+  </section>
+</main>

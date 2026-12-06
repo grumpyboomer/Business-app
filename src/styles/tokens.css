@@ -1,0 +1,64 @@
+/* Masa7a brand identity, violet palette (Electric Violet, as on the final poster and pitch deck). Fork of the v2 Aurora tokens. December 2026. English/LTR; Arabic to follow.
+   Light theme is the main theme; the dark theme is for moments that need it. */
+:root {
+  /* gradients */
+  --sr-gradient-aurora:     linear-gradient(110deg, #03F2AA, #C4FB8D); /* (name kept) Mint to Lime: bars, bands, small fills. Text on it: Deep Ink */
+  --sr-gradient-violet: linear-gradient(135deg, #953EFD, #3E1DFE); /* Electric Violet: hero or one accent per page, never body text */
+  --sr-gradient-aurora-deep: linear-gradient(135deg, #953EFD, #3E1DFE); /* Violet: big headline words on light only (24 px and up) */
+  --sr-bg-mint-glow:
+    radial-gradient(circle at 85% 10%, rgb(149 62 253 / .16), transparent 45%),
+    radial-gradient(circle at 10% 100%, rgb(3 242 170 / .08), transparent 50%),
+    linear-gradient(160deg, #0B1240, #0B1240);                          /* Violet glow: dark backgrounds */
+
+  /* brand colours */
+  --sr-mint:       #03F2AA; /* Mint: main highlight, logo stroke; as text only on dark */
+  --sr-cyan:       #6B2EFD; /* (name kept) Violet mid: gradient end, map water, charts */
+  --sr-violet:     #953EFD; /* Electric Violet: brand accent */
+  --sr-violet-deep: #3E1DFE; /* Electric Violet, deep end */
+  --sr-lime:       #C4FB8D; /* Lime: logo dot, secondary highlights */
+  --sr-tint-violet: #EFE8FF; /* Violet Tint: soft fills */
+  --sr-deep-mint:  #0A8F6E; /* Label green: eyebrows and big numbers on light; bold or 24 px and up (3.8:1 on Cloud) */
+  --sr-light-mint: #8EF7D6; /* Light Mint: soft highlights on dark */
+
+  /* neutrals, light (main theme) */
+  --sr-cloud: #F5F7FC; /* page background */
+  --sr-white: #FFFFFF; /* cards */
+  --sr-ink:   #0B1240; /* Deep Ink: text, dark blocks, secondary buttons */
+  --sr-slate: #5A6488; /* secondary text */
+  --sr-line:  #E3E7F2; /* borders, dividers */
+  --sr-tint-mint: #E3FBF3; /* soft mint card fill */
+  --sr-tint-cyan: #EFE8FF; /* (name kept) Violet Tint: the second soft fill */
+
+  /* dark theme */
+  --sr-dark-bg:      #0B1240; /* flat fallback under Mint Glow */
+  --sr-dark-surface: #161F5C; /* cards */
+  --sr-dark-line:    #2A3484; /* card borders, dividers */
+  --sr-dark-text:    #F5F7FC;
+  --sr-dark-slate:   #A9B2D6;
+
+  /* type */
+  --sr-font-head: "Lexend", sans-serif;  /* 600, 700 */
+  --sr-font-body: "Inter", sans-serif; /* 400, 500, 600 */
+  --sr-text-display: 700 64px/66px var(--sr-font-head);
+  --sr-text-h1:      700 44px/50px var(--sr-font-head);
+  --sr-text-h2:      700 32px/38px var(--sr-font-head);
+  --sr-text-h3:      600 22px/28px var(--sr-font-head);
+  --sr-text-body-lg: 400 19px/29px var(--sr-font-body);
+  --sr-text-body:    400 17px/26px var(--sr-font-body);
+  --sr-text-small:   500 15px/21px var(--sr-font-body);
+  --sr-text-label:   600 13px/16px var(--sr-font-body); /* uppercase, +0.1em */
+
+  /* spacing (8-point) */
+  --sr-space-1: 4px;  --sr-space-2: 8px;  --sr-space-3: 16px; --sr-space-4: 24px;
+  --sr-space-5: 32px; --sr-space-6: 48px; --sr-space-7: 80px;
+
+  /* shape */
+  --sr-radius-sm: 8px; --sr-radius-md: 12px; --sr-radius-lg: 16px; --sr-radius-xl: 24px; --sr-radius-pill: 999px;
+  --sr-shadow-1: 0 1px 2px rgb(11 18 64 / .06), 0 4px 12px -4px rgb(11 18 64 / .10);
+  --sr-shadow-2: 0 2px 4px rgb(11 18 64 / .06), 0 18px 40px -14px rgb(11 18 64 / .22);
+  --sr-glow-mint: 0 0 0 1px rgb(3 242 170 / .35), 0 8px 32px -8px rgb(3 242 170 / .45); /* futuristic accent: dark theme only */
+}
+
+/* Removed in v2: --sr-gradient-hero (Mint Signal #03F2AA→#1A8DF9), --sr-gradient-action (Electric Violet),
+   --sr-gradient-accent (Lime Pulse), --sr-tint-violet, --sr-tint-lime.
+   Migrating old code: hero → --sr-gradient-aurora; action buttons → Aurora with Deep Ink text, or solid --sr-ink with white text. */

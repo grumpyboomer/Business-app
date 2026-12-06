@@ -1,0 +1,25 @@
+{
+  "space": "sawt-production-studio",
+  "short": "Sound studio",
+  "captions": {
+    "outside": "Outside: a glass lobby on a quiet side street.",
+    "control-room": "Control room: the desk, the client sofa and purple lights.",
+    "vocal-booth": "Vocal booth: the mic behind glass, next to the desk.",
+    "video-room": "Video room: a podcast set with 3 cameras."
+  },
+  "view": { "x": [-5, 11.5], "y": [-1.2, 10.2] },
+  "shapes": [
+    { "kind": "street", "rect": { "x": [-5, -3], "y": [-1.2, 10.2] } },
+    { "kind": "floor", "rect": { "x": [0, 11], "y": [0, 9] } },
+    { "kind": "room", "rect": { "x": [5.2, 11], "y": [2.6, 9] } },
+    { "kind": "room", "rect": { "x": [7.6, 11], "y": [0, 2.4] } },
+    { "kind": "room", "rect": { "x": [0, 5], "y": [4.2, 9] } },
+    { "kind": "service", "rect": { "x": [3, 5], "y": [0, 1.3] } },
+    { "kind": "service", "rect": { "x": [5.2, 7.4], "y": [0, 2.4] } },
+    { "kind": "open", "rect": { "x": [6.2, 10], "y": [4.6, 8.1] } },
+    { "kind": "edge", "points": [[0, 0.25], [0, 3.95]] },
+    { "kind": "edge", "points": [[8.7, 2.5], [10.3, 2.5]] },
+    { "kind": "opening", "points": [[0, 0.6], [0, 1.6]] },
+    { "kind": "tree", "points": [[-1.0, -0.8], [-1.0, 9.8]] }
+  ]
+}
